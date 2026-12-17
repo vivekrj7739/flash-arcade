@@ -4,26 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Memory Matrix — Flash Arcade</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../css/style.css">
   <style>
     .game-wrap{max-width:620px;margin:35px auto;padding:0 20px}.game-head{display:flex;justify-content:space-between;align-items:center}.game-head h1{font:700 24px Orbitron;margin:0}.back{color:var(--cyan);font-size:13px}.stats{display:flex;gap:8px}.stats span{background:#151e32;border:1px solid #ffffff18;border-radius:8px;padding:9px 12px;font:700 11px Orbitron}.stats b{color:var(--cyan)}.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.card{aspect-ratio:1;border:1px solid #56e5f255;border-radius:10px;background:linear-gradient(145deg,#1b2745,#10172a);display:grid;place-items:center;font-size:clamp(28px,9vw,52px);cursor:pointer;transform-style:preserve-3d;transition:.25s}.card::after{content:'✦';color:#56e5f2;text-shadow:0 0 18px #56e5f2}.card.open,.card.matched{background:linear-gradient(145deg,#315b9a,#6d48a4);transform:rotateY(180deg)}.card.open::after,.card.matched::after{content:attr(data-symbol)}.card.matched{border-color:#9fffaa;box-shadow:0 0 16px #56e5f233}.actions{display:flex;justify-content:flex-end;margin-top:12px}.actions button{border:0;border-radius:8px;background:#56e5f2;color:#08111b;font-weight:800;padding:11px 14px}.message{text-align:center;color:var(--cyan);font:700 13px Orbitron;min-height:20px;margin:12px 0 0}
   </style>
-  <link rel="stylesheet" href="game-ui.css">
+  <link rel="stylesheet" href="../css/game-ui.css">
 </head>
 <body class="arcade-game">
-  <header class="topbar"><a class="brand" href="index.html"><span class="brand-flash">FLASH</span><span>ARCADE</span><b>⚡</b></a><a class="back" href="index.html">← All games</a></header>
+  <div id="arcade-shell"></div>
   <main class="game-wrap">
     <div class="game-head"><div><p class="eyebrow">MEMORY</p><h1>MEMORY MATRIX</h1></div><div class="stats"><span>MOVES <b id="moves">0</b></span><span>PAIRS <b id="pairs">0/8</b></span></div></div>
     <div class="board" id="board"></div>
     <p class="message" id="message"></p>
-    <div class="actions"><button id="restart">SHUFFLE</button></div>
   </main>
+  <script src="../js/arcade-core.js"></script>
   <script>
     const board=document.getElementById('board'),movesEl=document.getElementById('moves'),pairsEl=document.getElementById('pairs'),message=document.getElementById('message');
-    const symbols=['⚡','◆','★','●','▲','☾','✿','♥'];let open=[],moves=0,pairs=0,locked=false;
-    function reset(){open=[];moves=0;pairs=0;locked=false;movesEl.textContent=0;pairsEl.textContent='0/8';message.textContent='';board.innerHTML='';const cards=[...symbols,...symbols].sort(()=>Math.random()-.5);cards.forEach(symbol=>{const card=document.createElement('button');card.className='card';card.dataset.symbol=symbol;card.setAttribute('aria-label','Hidden card');card.onclick=()=>flip(card);board.appendChild(card)})}
-    function flip(card){if(locked||card.classList.contains('open')||card.classList.contains('matched'))return;card.classList.add('open');card.setAttribute('aria-label','Card '+card.dataset.symbol);open.push(card);if(open.length===2){moves++;movesEl.textContent=moves;if(open[0].dataset.symbol===open[1].dataset.symbol){open.forEach(c=>c.classList.add('matched'));pairs++;pairsEl.textContent=pairs+'/8';open=[];if(pairs===8)message.textContent='MATRIX COMPLETE — '+moves+' MOVES'}else{locked=true;setTimeout(()=>{open.forEach(c=>{c.classList.remove('open');c.setAttribute('aria-label','Hidden card')});open=[];locked=false},700)}}}
-    document.getElementById('restart').onclick=reset;reset();
+    const symbols=['⚡','◆','★','●','▲','☾','✿','♥'];let open=[],moves=0,pairs=0,locked=false,arcade;
+    function reset(){open=[];moves=0;pairs=0;locked=false;movesEl.textContent=0;pairsEl.textContent='0/8';message.textContent='';board.innerHTML='';arcade.setScore(0,{sound:false});const cards=[...symbols,...symbols].sort(()=>Math.random()-.5);cards.forEach(symbol=>{const card=document.createElement('button');card.className='card';card.dataset.symbol=symbol;card.setAttribute('aria-label','Hidden card');card.onclick=()=>flip(card);board.appendChild(card)})}
+    function flip(card){if(locked||card.classList.contains('open')||card.classList.contains('matched'))return;card.classList.add('open');card.setAttribute('aria-label','Card '+card.dataset.symbol);open.push(card);if(open.length===2){moves++;movesEl.textContent=moves;if(open[0].dataset.symbol===open[1].dataset.symbol){open.forEach(c=>c.classList.add('matched'));pairs++;pairsEl.textContent=pairs+'/8';arcade.setScore(pairs);open=[];if(pairs===8){message.textContent='MATRIX COMPLETE — '+moves+' MOVES';arcade.finish('win')}}else{ArcadeCore.playSound('move');locked=true;setTimeout(()=>{open.forEach(c=>{c.classList.remove('open');c.setAttribute('aria-label','Hidden card')});open=[];locked=false},700)}}}
+    arcade=ArcadeCore.initGame({id:'memory',title:'Memory Matrix',restart:reset});reset();
   </script>
 </body>
 </html>

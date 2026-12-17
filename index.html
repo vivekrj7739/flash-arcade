@@ -6,13 +6,14 @@
   <meta name="theme-color" content="#080b16">
   <title>Flash Arcade — Play Beyond Limits</title>
   <meta name="description" content="Play free browser games at Flash Arcade. Racing, arcade and 3D games.">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/lobby.css">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#"><span class="brand-flash">FLASH</span><span>ARCADE</span><b>⚡</b></a>
     <nav><a href="#games">Games</a><a href="#about">About</a><a href="login.html">Login</a></nav>
-    <a class="top-cta" id="topCta" href="#games">Play now</a>
+    <a class="top-cta" id="topCta" href="login.html">Guest Player</a>
   </header>
 
   <main>
@@ -33,59 +34,72 @@
 
     <section class="games-section" id="games">
       <div class="section-heading"><div><p class="eyebrow">PICK YOUR PLAY</p><h2>Featured <span>Games</span></h2></div><span class="section-note">25 games ready to play</span></div>
+      <div class="lobby-controls">
+        <label class="lobby-search"><span aria-hidden="true">⌕</span><span class="visually-hidden">Search games</span><input id="gameSearch" type="search" placeholder="Search games..." autocomplete="off"></label>
+        <div class="filter-chips" role="group" aria-label="Filter games by category">
+          <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">All games</button>
+          <button type="button" class="filter-chip" data-filter="puzzle" aria-pressed="false">Puzzle</button>
+          <button type="button" class="filter-chip" data-filter="classic" aria-pressed="false">Classic</button>
+          <button type="button" class="filter-chip" data-filter="action" aria-pressed="false">Action</button>
+        </div>
+        <button type="button" class="random-game-btn" id="randomGame">⚄ Random game</button>
+      </div>
+      <section class="player-dashboard" aria-label="Player dashboard">
+        <div class="player-summary">
+          <span class="player-avatar" id="playerAvatar" aria-hidden="true">⚡</span>
+          <div><p class="eyebrow">PLAYER PROFILE</p><h3 id="playerName">Guest Player</h3><a href="login.html">Switch profile ↗</a></div>
+        </div>
+        <div class="dashboard-column"><h3>Recently played</h3><div class="activity-list" id="recentGames"><p class="dashboard-empty">No games played yet.</p></div></div>
+        <div class="dashboard-column"><h3>Personal bests</h3><div class="activity-list" id="highScores"><p class="dashboard-empty">Play a game to set a best score.</p></div></div>
+      </section>
       <div class="game-grid">
         <article class="game-card featured">
           <div class="game-art racing-art"><span class="art-tag">3D GAME</span><div class="road"></div><div class="car-shape">🏎️</div></div>
-          <div class="game-info"><div><h3>Neon Drive</h3><p>A mini 3D driving challenge.</p></div><a class="play-btn" href="neon-drive.html" aria-label="Play Neon Drive">PLAY ↗</a></div>
+          <div class="game-info"><div><h3>Neon Drive</h3><p>A mini 3D driving challenge.</p></div><a class="play-btn" href="games/neon-drive.html" aria-label="Play Neon Drive">PLAY ↗</a></div>
         </article>
         <article class="game-card">
           <div class="game-art chess-art"><span class="art-symbol">♞</span><span class="art-tag">CHESS</span></div>
-          <div class="game-info"><div><h3>Royal Chess</h3><p>Classic strategy, next level.</p></div><a class="play-btn" href="chess.html" aria-label="Play Chess">Play Chess</a></div>
+          <div class="game-info"><div><h3>Royal Chess</h3><p>Classic strategy, next level.</p></div><a class="play-btn" href="games/chess.html" aria-label="Play Chess">Play Chess</a></div>
         </article>
         <article class="game-card">
           <div class="game-art snake-art"><span class="snake-symbol">S</span><span class="art-tag">ARCADE</span></div>
-          <div class="game-info"><div><h3>Neon Snake</h3><p>Eat, grow and chase the score.</p></div><a class="play-btn" href="snake.html" aria-label="Play Neon Snake">PLAY ↗</a></div>
+          <div class="game-info"><div><h3>Neon Snake</h3><p>Eat, grow and chase the score.</p></div><a class="play-btn" href="games/snake.html" aria-label="Play Neon Snake">PLAY ↗</a></div>
         </article>
         <article class="game-card">
           <div class="game-art puzzle-art"><span class="puzzle-symbol">2048</span><span class="art-tag">PUZZLE</span></div>
-          <div class="game-info"><div><h3>Neon 2048</h3><p>Merge tiles and build 2048.</p></div><a class="play-btn" href="2048.html" aria-label="Play Neon 2048">PLAY ↗</a></div>
+          <div class="game-info"><div><h3>Neon 2048</h3><p>Merge tiles and build 2048.</p></div><a class="play-btn" href="games/2048.html" aria-label="Play Neon 2048">PLAY ↗</a></div>
         </article>
         <article class="game-card">
           <div class="game-art memory-art"><span class="memory-symbol">◆ ◆<br>◆ ◆</span><span class="art-tag">MEMORY</span></div>
-          <div class="game-info"><div><h3>Memory Matrix</h3><p>Find every matching pair.</p></div><a class="play-btn" href="memory.html" aria-label="Play Memory Matrix">PLAY ↗</a></div>
+          <div class="game-info"><div><h3>Memory Matrix</h3><p>Find every matching pair.</p></div><a class="play-btn" href="games/memory.html" aria-label="Play Memory Matrix">PLAY ↗</a></div>
         </article>
-        <article class="game-card"><div class="game-art mini-art cyan"><span class="mini-symbol">⚡</span><span class="art-tag">REACTION</span></div><div class="game-info"><div><h3>Reflex Rush</h3><p>Wait for green, then react.</p></div><a class="play-btn" href="mini-games.html?game=reflex" aria-label="Play Reflex Rush">PLAY ↗</a></div></article>
-        <article class="game-card"><div class="game-art mini-art purple"><span class="mini-symbol">◎</span><span class="art-tag">SKILL</span></div><div class="game-info"><div><h3>Target Dash</h3><p>Hit 15 targets as fast as you can.</p></div><a class="play-btn" href="mini-games.html?game=target" aria-label="Play Target Dash">PLAY ↗</a></div></article>
-        <article class="game-card"><div class="game-art mini-art blue"><span class="mini-symbol">× O</span><span class="art-tag">STRATEGY</span></div><div class="game-info"><div><h3>Quick Tic-Tac-Toe</h3><p>Outsmart the arcade AI.</p></div><a class="play-btn" href="mini-games.html?game=tictac" aria-label="Play Quick Tic-Tac-Toe">PLAY ↗</a></div></article>
-        <article class="game-card"><div class="game-art mini-art pink"><span class="mini-symbol">✊</span><span class="art-tag">CLASSIC</span></div><div class="game-info"><div><h3>Rock Paper Blast</h3><p>Play the classic hand game.</p></div><a class="play-btn" href="mini-games.html?game=rps" aria-label="Play Rock Paper Blast">PLAY ↗</a></div></article>
-        <article class="game-card"><div class="game-art mini-art green"><span class="mini-symbol">7+</span><span class="art-tag">MATH</span></div><div class="game-info"><div><h3>Math Sprint</h3><p>Solve 10 equations quickly.</p></div><a class="play-btn" href="mini-games.html?game=math" aria-label="Play Math Sprint">PLAY ↗</a></div></article>
-        <article class="game-card"><div class="game-art mini-art purple"><span class="mini-symbol">RED</span><span class="art-tag">FOCUS</span></div><div class="game-info"><div><h3>Color Clash</h3><p>Match the meaning, not the ink.</p></div><a class="play-btn" href="mini-games.html?game=color" aria-label="Play Color Clash">PLAY ↗</a></div></article>
-        <article class="game-card"><div class="game-art mini-art cyan"><span class="mini-symbol">1 2 3</span><span class="art-tag">MEMORY</span></div><div class="game-info"><div><h3>Sequence Recall</h3><p>Repeat the flashing pattern.</p></div><a class="play-btn" href="mini-games.html?game=sequence" aria-label="Play Sequence Recall">PLAY ↗</a></div></article>
-        <article class="game-card"><div class="game-art mini-art pink"><span class="mini-symbol">● ●</span><span class="art-tag">LOGIC</span></div><div class="game-info"><div><h3>Micro Mines</h3><p>Clear the minefield safely.</p></div><a class="play-btn" href="mini-games.html?game=mines" aria-label="Play Micro Mines">PLAY ↗</a></div></article>
-        <article class="game-card"><div class="game-art mini-art blue"><span class="mini-symbol">▲▼</span><span class="art-tag">CARDS</span></div><div class="game-info"><div><h3>High or Low</h3><p>Predict the next card.</p></div><a class="play-btn" href="mini-games.html?game=highlow" aria-label="Play High or Low">PLAY ↗</a></div></article>
-        <article class="game-card"><div class="game-art mini-art green"><span class="mini-symbol">123</span><span class="art-tag">OBSERVE</span></div><div class="game-info"><div><h3>Odd One Out</h3><p>Spot the number that breaks the rule.</p></div><a class="play-btn" href="mini-games.html?game=odd" aria-label="Play Odd One Out">PLAY ↗</a></div></article>
-        <article class="game-card"><div class="game-art mini-art purple"><span class="mini-symbol">AZ</span><span class="art-tag">WORDS</span></div><div class="game-info"><div><h3>Word Shuffle</h3><p>Unscramble the glowing word.</p></div><a class="play-btn" href="mini-games.html?game=word" aria-label="Play Word Shuffle">PLAY ↗</a></div></article>
-        <article class="game-card"><div class="game-art mini-art cyan"><span class="mini-symbol">ABC</span><span class="art-tag">TYPING</span></div><div class="game-info"><div><h3>Type Blitz</h3><p>Race to type 10 words.</p></div><a class="play-btn" href="mini-games.html?game=typing" aria-label="Play Type Blitz">PLAY ↗</a></div></article>
-        <article class="game-card"><div class="game-art mini-art pink"><span class="mini-symbol">◐</span><span class="art-tag">LUCK</span></div><div class="game-info"><div><h3>Coin Flip Frenzy</h3><p>Call heads or tails in a streak.</p></div><a class="play-btn" href="mini-games.html?game=coin" aria-label="Play Coin Flip Frenzy">PLAY ↗</a></div></article>
-        <article class="game-card"><div class="game-art mini-art blue"><span class="mini-symbol">?</span><span class="art-tag">QUIZ</span></div><div class="game-info"><div><h3>Neon Trivia</h3><p>Answer five quick questions.</p></div><a class="play-btn" href="mini-games.html?game=quiz" aria-label="Play Neon Trivia">PLAY ↗</a></div></article>
-        <article class="game-card"><div class="game-art mini-art green"><span class="mini-symbol">●</span><span class="art-tag">SKILL</span></div><div class="game-info"><div><h3>Pop the Balloons</h3><p>Pop 20 targets before time ends.</p></div><a class="play-btn" href="mini-games.html?game=balloon" aria-label="Play Pop the Balloons">PLAY ↗</a></div></article>
-        <article class="game-card"><div class="game-art mini-art purple"><span class="mini-symbol">8</span><span class="art-tag">PUZZLE</span></div><div class="game-info"><div><h3>Number Guess</h3><p>Find the hidden number.</p></div><a class="play-btn" href="mini-games.html?game=guess" aria-label="Play Number Guess">PLAY ↗</a></div></article>
-        <article class="game-card"><div class="game-art mini-art cyan"><span class="mini-symbol">◆</span><span class="art-tag">PATTERN</span></div><div class="game-info"><div><h3>Pattern Pulse</h3><p>Choose the next pattern.</p></div><a class="play-btn" href="mini-games.html?game=pattern" aria-label="Play Pattern Pulse">PLAY ↗</a></div></article>
-        <article class="game-card"><div class="game-art mini-art pink"><span class="mini-symbol">+</span><span class="art-tag">COUNTER</span></div><div class="game-info"><div><h3>Count Challenge</h3><p>Count quickly shown symbols.</p></div><a class="play-btn" href="mini-games.html?game=count" aria-label="Play Count Challenge">PLAY ↗</a></div></article>
-        <article class="game-card"><div class="game-art mini-art blue"><span class="mini-symbol">A?</span><span class="art-tag">QUIZ</span></div><div class="game-info"><div><h3>True or False</h3><p>Judge five fast statements.</p></div><a class="play-btn" href="mini-games.html?game=truefalse" aria-label="Play True or False">PLAY ↗</a></div></article>
-        <article class="game-card"><div class="game-art mini-art green"><span class="mini-symbol">00</span><span class="art-tag">TIME</span></div><div class="game-info"><div><h3>Ten Seconds</h3><p>Stop the timer at exactly 10.</p></div><a class="play-btn" href="mini-games.html?game=tenseconds" aria-label="Play Ten Seconds">PLAY ↗</a></div></article>
+        <article class="game-card"><div class="game-art mini-art cyan"><span class="mini-symbol">⚡</span><span class="art-tag">REACTION</span></div><div class="game-info"><div><h3>Reflex Rush</h3><p>Wait for green, then react.</p></div><a class="play-btn" href="games/mini-games.html?game=reflex" aria-label="Play Reflex Rush">PLAY ↗</a></div></article>
+        <article class="game-card"><div class="game-art mini-art purple"><span class="mini-symbol">◎</span><span class="art-tag">SKILL</span></div><div class="game-info"><div><h3>Target Dash</h3><p>Hit 15 targets as fast as you can.</p></div><a class="play-btn" href="games/mini-games.html?game=target" aria-label="Play Target Dash">PLAY ↗</a></div></article>
+        <article class="game-card"><div class="game-art mini-art blue"><span class="mini-symbol">× O</span><span class="art-tag">STRATEGY</span></div><div class="game-info"><div><h3>Quick Tic-Tac-Toe</h3><p>Outsmart the arcade AI.</p></div><a class="play-btn" href="games/mini-games.html?game=tictac" aria-label="Play Quick Tic-Tac-Toe">PLAY ↗</a></div></article>
+        <article class="game-card"><div class="game-art mini-art pink"><span class="mini-symbol">✊</span><span class="art-tag">CLASSIC</span></div><div class="game-info"><div><h3>Rock Paper Blast</h3><p>Play the classic hand game.</p></div><a class="play-btn" href="games/mini-games.html?game=rps" aria-label="Play Rock Paper Blast">PLAY ↗</a></div></article>
+        <article class="game-card"><div class="game-art mini-art green"><span class="mini-symbol">7+</span><span class="art-tag">MATH</span></div><div class="game-info"><div><h3>Math Sprint</h3><p>Solve 10 equations quickly.</p></div><a class="play-btn" href="games/mini-games.html?game=math" aria-label="Play Math Sprint">PLAY ↗</a></div></article>
+        <article class="game-card"><div class="game-art mini-art purple"><span class="mini-symbol">RED</span><span class="art-tag">FOCUS</span></div><div class="game-info"><div><h3>Color Clash</h3><p>Match the meaning, not the ink.</p></div><a class="play-btn" href="games/mini-games.html?game=color" aria-label="Play Color Clash">PLAY ↗</a></div></article>
+        <article class="game-card"><div class="game-art mini-art cyan"><span class="mini-symbol">1 2 3</span><span class="art-tag">MEMORY</span></div><div class="game-info"><div><h3>Sequence Recall</h3><p>Repeat the flashing pattern.</p></div><a class="play-btn" href="games/mini-games.html?game=sequence" aria-label="Play Sequence Recall">PLAY ↗</a></div></article>
+        <article class="game-card"><div class="game-art mini-art pink"><span class="mini-symbol">● ●</span><span class="art-tag">LOGIC</span></div><div class="game-info"><div><h3>Micro Mines</h3><p>Clear the minefield safely.</p></div><a class="play-btn" href="games/mini-games.html?game=mines" aria-label="Play Micro Mines">PLAY ↗</a></div></article>
+        <article class="game-card"><div class="game-art mini-art blue"><span class="mini-symbol">▲▼</span><span class="art-tag">CARDS</span></div><div class="game-info"><div><h3>High or Low</h3><p>Predict the next card.</p></div><a class="play-btn" href="games/mini-games.html?game=highlow" aria-label="Play High or Low">PLAY ↗</a></div></article>
+        <article class="game-card"><div class="game-art mini-art green"><span class="mini-symbol">123</span><span class="art-tag">OBSERVE</span></div><div class="game-info"><div><h3>Odd One Out</h3><p>Spot the number that breaks the rule.</p></div><a class="play-btn" href="games/mini-games.html?game=odd" aria-label="Play Odd One Out">PLAY ↗</a></div></article>
+        <article class="game-card"><div class="game-art mini-art purple"><span class="mini-symbol">AZ</span><span class="art-tag">WORDS</span></div><div class="game-info"><div><h3>Word Shuffle</h3><p>Unscramble the glowing word.</p></div><a class="play-btn" href="games/mini-games.html?game=word" aria-label="Play Word Shuffle">PLAY ↗</a></div></article>
+        <article class="game-card"><div class="game-art mini-art cyan"><span class="mini-symbol">ABC</span><span class="art-tag">TYPING</span></div><div class="game-info"><div><h3>Type Blitz</h3><p>Race to type 10 words.</p></div><a class="play-btn" href="games/mini-games.html?game=typing" aria-label="Play Type Blitz">PLAY ↗</a></div></article>
+        <article class="game-card"><div class="game-art mini-art pink"><span class="mini-symbol">◐</span><span class="art-tag">LUCK</span></div><div class="game-info"><div><h3>Coin Flip Frenzy</h3><p>Call heads or tails in a streak.</p></div><a class="play-btn" href="games/mini-games.html?game=coin" aria-label="Play Coin Flip Frenzy">PLAY ↗</a></div></article>
+        <article class="game-card"><div class="game-art mini-art blue"><span class="mini-symbol">?</span><span class="art-tag">QUIZ</span></div><div class="game-info"><div><h3>Neon Trivia</h3><p>Answer five quick questions.</p></div><a class="play-btn" href="games/mini-games.html?game=quiz" aria-label="Play Neon Trivia">PLAY ↗</a></div></article>
+        <article class="game-card"><div class="game-art mini-art green"><span class="mini-symbol">●</span><span class="art-tag">SKILL</span></div><div class="game-info"><div><h3>Pop the Balloons</h3><p>Pop 20 targets before time ends.</p></div><a class="play-btn" href="games/mini-games.html?game=balloon" aria-label="Play Pop the Balloons">PLAY ↗</a></div></article>
+        <article class="game-card"><div class="game-art mini-art purple"><span class="mini-symbol">8</span><span class="art-tag">PUZZLE</span></div><div class="game-info"><div><h3>Number Guess</h3><p>Find the hidden number.</p></div><a class="play-btn" href="games/mini-games.html?game=guess" aria-label="Play Number Guess">PLAY ↗</a></div></article>
+        <article class="game-card"><div class="game-art mini-art cyan"><span class="mini-symbol">◆</span><span class="art-tag">PATTERN</span></div><div class="game-info"><div><h3>Pattern Pulse</h3><p>Choose the next pattern.</p></div><a class="play-btn" href="games/mini-games.html?game=pattern" aria-label="Play Pattern Pulse">PLAY ↗</a></div></article>
+        <article class="game-card"><div class="game-art mini-art pink"><span class="mini-symbol">+</span><span class="art-tag">COUNTER</span></div><div class="game-info"><div><h3>Count Challenge</h3><p>Count quickly shown symbols.</p></div><a class="play-btn" href="games/mini-games.html?game=count" aria-label="Play Count Challenge">PLAY ↗</a></div></article>
+        <article class="game-card"><div class="game-art mini-art blue"><span class="mini-symbol">A?</span><span class="art-tag">QUIZ</span></div><div class="game-info"><div><h3>True or False</h3><p>Judge five fast statements.</p></div><a class="play-btn" href="games/mini-games.html?game=truefalse" aria-label="Play True or False">PLAY ↗</a></div></article>
+        <article class="game-card"><div class="game-art mini-art green"><span class="mini-symbol">00</span><span class="art-tag">TIME</span></div><div class="game-info"><div><h3>Ten Seconds</h3><p>Stop the timer at exactly 10.</p></div><a class="play-btn" href="games/mini-games.html?game=tenseconds" aria-label="Play Ten Seconds">PLAY ↗</a></div></article>
       </div>
     </section>
 
-    <section class="about" id="about"><div><p class="eyebrow">THE ARCADE IS YOURS</p><h2>Small games.<br><span>Big energy.</span></h2></div><p>Flash Arcade is an independent browser-gaming project. We’re building fun experiences that work on phones and computers. Start with our 3D driving prototype and stay tuned for more.</p></section>
+    <section class="about" id="about"><div><p class="eyebrow">THE ARCADE IS YOURS</p><h2>Small games.<br><span>Big energy.</span></h2></div>    <p>Flash Arcade brings 25 quick games together in one place. Pick a puzzle, classic, or action challenge and jump in on your phone or computer.</p></section>
   </main>
   <footer><a class="brand" href="#"><span class="brand-flash">FLASH</span><span>ARCADE</span><b>⚡</b></a><p>© 2026 Flash Arcade. Built for fun.</p></footer>
-  <script>
-    const topCta=document.getElementById('topCta');
-    try {
-      const session=JSON.parse(localStorage.getItem('flashArcadeSession')||'null');
-      if(session?.name) topCta.textContent=session.name;
-    } catch {}
-  </script>
+  <script src="js/arcade-core.js"></script>
+  <script src="js/lobby.js" defer></script>
 </body>
 </html>

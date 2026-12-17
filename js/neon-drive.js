@@ -1,14 +1,3 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#080b16"><title>Neon Drive — Flash Arcade</title><link rel="stylesheet" href="style.css"><style>
-.game-wrap{max-width:1000px;margin:35px auto;padding:0 20px}.game-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.game-head h1{font:700 24px Orbitron;margin:0}.back{color:var(--cyan);font-size:13px}.screen{position:relative;border:1px solid #56e5f255;border-radius:12px;overflow:hidden;background:#050914}.screen canvas{display:block;width:100%;height:min(65vh,560px)}.hud{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;pointer-events:none;font:700 12px Orbitron;text-shadow:0 2px 5px #000}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#050914aa;text-align:center;padding:20px}.overlay-card{max-width:360px}.overlay h2{font:700 28px Orbitron}.overlay p{color:#c3cce0;font-size:13px;line-height:1.6}.overlay button,.touch button{border:0;border-radius:8px;background:var(--cyan);color:#08111b;font-weight:800;padding:13px 20px}.touch{display:flex;justify-content:center;gap:18px;padding:14px}.touch button{width:90px;background:#17243b;color:#e9f7ff;border:1px solid #56e5f277;touch-action:none}.instructions{color:var(--muted);font-size:12px;line-height:1.7}.game-wrap .brand{font-size:13px}
-</style><link rel="stylesheet" href="game-ui.css"></head><body class="arcade-game">
-<header class="topbar"><a class="brand" href="index.html"><span class="brand-flash">FLASH</span><span>ARCADE</span><b>⚡</b></a><a class="back" href="index.html">← All games</a></header>
-<main class="game-wrap"><div class="game-head"><div><p class="eyebrow">3D ARCADE PROTOTYPE</p><h1>NEON DRIVE</h1></div><div id="score" class="section-note">DISTANCE: 0</div></div>
-<div class="screen"><div id="scene"></div><div class="hud"><span>FLASH ARCADE</span><span id="speed">SPEED 0</span></div><div class="overlay" id="overlay"><div class="overlay-card"><p class="eyebrow">READY, DRIVER?</p><h2>NEON DRIVE</h2><p>Steer left and right to avoid the glowing obstacles. Use arrow keys / A-D or the touch controls.</p><button id="start">START ENGINE</button></div></div></div>
-<div class="touch"><button id="left">◀ LEFT</button><button id="right">RIGHT ▶</button></div>
-<p class="instructions">Controls: ← / → or A / D on keyboard. On mobile, hold the left and right buttons. This is an early playable 3D prototype; more levels, sound and vehicle models can be added later.</p>
-</main>
-<script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const mount=document.getElementById('scene'), overlay=document.getElementById('overlay'), scoreEl=document.getElementById('score'), speedEl=document.getElementById('speed');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x080b18);scene.fog=new THREE.Fog(0x080b18,18,90);
@@ -51,16 +40,16 @@ const underlight=new THREE.PointLight(0x35dff1,2.5,7,2);underlight.position.set(
 const obstacles=[];const obstacleMat=new THREE.MeshStandardMaterial({color:0xff4f9a,emissive:0x9b174f,emissiveIntensity:1.4});
 function spawnObstacle(z=-65){const o=new THREE.Mesh(new THREE.BoxGeometry(1.45,1.1,1.5),obstacleMat);o.position.set((Math.floor(Math.random()*3)-1)*2.15,.65,z);scene.add(o);obstacles.push(o)}
 for(let i=0;i<6;i++)spawnObstacle(-35-i*15);
-let running=false,score=0,steer=0,velocity=0,last=0,spawnTimer=0;
+let running=false,score=0,steer=0,velocity=0,last=0,spawnTimer=0,shownScore=-1;
 function resize(){const w=mount.clientWidth,h=Math.max(300,Math.min(innerHeight*.65,560));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}addEventListener('resize',resize);resize();
 const keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 function hold(id,dir){const el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.preventDefault();steer=dir;el.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,()=>{if(steer===dir)steer=0}))}hold('left',-1);hold('right',1);
-function start(){score=0;running=true;overlay.style.display='none';car.position.x=0;obstacles.forEach((o,i)=>{o.position.z=-35-i*15;o.position.x=(Math.floor(Math.random()*3)-1)*2.15})}
+const arcade=ArcadeCore.initGame({id:'neon-drive',title:'Neon Drive',restart:start});
+function start(){score=0;shownScore=0;scoreEl.textContent='DISTANCE: 0';arcade.setScore(0,{sound:false});running=true;overlay.style.display='none';car.position.x=0;obstacles.forEach((o,i)=>{o.position.z=-35-i*15;o.position.x=(Math.floor(Math.random()*3)-1)*2.15})}
 document.getElementById('start').onclick=start;
-function end(){running=false;overlay.style.display='grid';overlay.querySelector('p.eyebrow').textContent='RUN OVER';overlay.querySelector('h2').textContent='CRASH!';overlay.querySelector('p:not(.eyebrow)').textContent='Distance: '+Math.floor(score)+' m. Try again and beat your record.';overlay.querySelector('button').textContent='PLAY AGAIN'}
+function end(){if(!running)return;running=false;arcade.setScore(Math.floor(score),{sound:false});arcade.finish('gameover');overlay.style.display='grid';overlay.querySelector('p.eyebrow').textContent='RUN OVER';overlay.querySelector('h2').textContent='CRASH!';overlay.querySelector('p:not(.eyebrow)').textContent='Distance: '+Math.floor(score)+' m. Try again and beat your record.';overlay.querySelector('button').textContent='PLAY AGAIN'}
 function animate(t){requestAnimationFrame(animate);const dt=Math.min((t-last)/1000||0,.04);last=t;if(running){const direction=(keys.arrowleft||keys.a?-1:0)+(keys.arrowright||keys.d?1:0)||steer;car.position.x=THREE.MathUtils.clamp(car.position.x+direction*8*dt,-4.3,4.3);car.rotation.z=THREE.MathUtils.lerp(car.rotation.z,-direction*.12,.12);car.rotation.y=THREE.MathUtils.lerp(car.rotation.y,-direction*.055,.10);wheels.forEach(wheel=>wheel.rotation.x-=velocity*.012*dt);underlight.position.x=car.position.x;underlight.position.z=car.position.z;score+=dt*22;velocity=100+Math.min(score,100);spawnTimer+=dt;
 laneMarks.forEach(m=>{m.position.z+=velocity*.12*dt;if(m.position.z>8)m.position.z-=104});
 obstacles.forEach(o=>{o.position.z+=velocity*.12*dt;if(o.position.z>9){o.position.z=-85-Math.random()*20;o.position.x=(Math.floor(Math.random()*3)-1)*2.15}if(Math.abs(o.position.z-car.position.z)<1.45&&Math.abs(o.position.x-car.position.x)<1.25)end()});
-scoreEl.textContent='DISTANCE: '+Math.floor(score);speedEl.textContent='SPEED '+Math.floor(velocity)+' KM/H';
+const distance=Math.floor(score);if(distance!==shownScore){shownScore=distance;scoreEl.textContent='DISTANCE: '+distance;arcade.setScore(distance,{sound:false})}speedEl.textContent='SPEED '+Math.floor(velocity)+' KM/H';
 }renderer.render(scene,camera)}requestAnimationFrame(animate);
-</script></body></html>

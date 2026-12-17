@@ -4,61 +4,58 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#080b16">
-  <title>Login — Flash Arcade</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Player Profiles — Flash Arcade</title>
+  <link rel="stylesheet" href="css/style.css">
   <style>
-    .auth-page{min-height:calc(100vh - 76px);display:grid;place-items:center;padding:45px 20px}.auth-shell{width:min(920px,100%);min-height:540px;display:grid;grid-template-columns:1fr 1fr;border:1px solid #56e5f233;border-radius:18px;overflow:hidden;background:#0d1324;box-shadow:0 30px 80px #0006}.auth-art{position:relative;display:grid;place-items:center;background:radial-gradient(circle at 45% 45%,#4a397f,#172344 55%,#0b1020);overflow:hidden}.auth-art::before,.auth-art::after{content:'';position:absolute;border:1px solid #56e5f244;border-radius:50%;width:300px;height:300px}.auth-art::after{width:210px;height:210px;border-color:#a879ff55}.auth-mark{position:relative;z-index:2;width:150px;height:150px;display:grid;place-items:center;border-radius:32px;background:linear-gradient(145deg,#56e5f2,#625fd4 58%,#a879ff);font-size:72px;transform:rotate(-8deg);box-shadow:0 0 55px #56e5f255}.auth-panel{padding:48px;display:flex;flex-direction:column;justify-content:center}.auth-panel h1{font:700 30px Orbitron;margin:10px 0 8px}.auth-subtitle{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 24px}.auth-tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:8px;background:#080d19;margin-bottom:22px}.auth-tab{border:0;border-radius:6px;background:transparent;color:var(--muted);padding:10px;font-weight:700;cursor:pointer}.auth-tab.active{background:#1a2540;color:var(--cyan)}.auth-form{display:grid;gap:14px}.field{display:grid;gap:7px}.field label{color:#cbd4e6;font-size:12px;font-weight:700}.field input{width:100%;border:1px solid #ffffff1a;border-radius:8px;background:#080d19;color:#fff;padding:13px 14px;font:500 14px Inter;outline:none}.field input:focus{border-color:#56e5f299;box-shadow:0 0 0 3px #56e5f211}.submit-btn{border:0;border-radius:8px;background:linear-gradient(100deg,#56e5f2,#76aaf6);color:#08111b;padding:13px;font-weight:800;cursor:pointer}.auth-message{min-height:18px;color:#ff8fab;font-size:12px;margin:2px 0 0}.auth-note{color:#7f8da5;font-size:10px;line-height:1.5;margin-top:12px}.auth-back{display:inline-block;color:var(--cyan);font-size:12px;margin-bottom:18px}@media(max-width:700px){.auth-page{padding:24px 16px}.auth-shell{grid-template-columns:1fr}.auth-art{min-height:180px}.auth-mark{width:100px;height:100px;font-size:48px;border-radius:22px}.auth-art::before{width:220px;height:220px}.auth-art::after{width:150px;height:150px}.auth-panel{padding:32px 24px}}
+    .profile-page{min-height:calc(100vh - 76px);display:grid;place-items:center;padding:40px 20px}.profile-panel{width:min(720px,100%);padding:clamp(24px,5vw,48px);border:1px solid #56e5f233;border-radius:18px;background:linear-gradient(145deg,#141d32,#0b1020);box-shadow:0 28px 80px #0007}.profile-panel h1{font:700 clamp(25px,5vw,36px) Orbitron;margin:8px 0}.profile-panel>p{color:var(--muted);font-size:13px;line-height:1.7}.profile-preview{display:flex;align-items:center;gap:14px;padding:16px;margin:22px 0;border:1px solid #ffffff12;border-radius:12px;background:#080d19}.profile-avatar{--profile-color:#56e5f2;width:58px;height:58px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--profile-color),transparent 25%);border-radius:16px;background:color-mix(in srgb,var(--profile-color),transparent 86%);box-shadow:0 0 22px color-mix(in srgb,var(--profile-color),transparent 75%);font-size:30px}.profile-preview strong{font:700 15px Orbitron}.profile-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:grid;gap:7px}.field label{color:#cbd4e6;font-size:12px;font-weight:700}.field input,.field select{width:100%;min-height:44px;border:1px solid #ffffff20;border-radius:8px;background:#080d19;color:#fff;padding:10px 12px;font:500 14px Inter}.field input:focus,.field select:focus{outline:2px solid #56e5f288;outline-offset:1px}.field-wide{grid-column:1/-1}.profile-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.profile-actions button{min-height:44px;padding:0 16px;border:1px solid #56e5f255;border-radius:8px;background:#17243b;color:#effaff;font-weight:800;cursor:pointer}.profile-actions .primary{border:0;background:linear-gradient(100deg,#56e5f2,#76aaf6);color:#08111b}.profile-actions button:disabled{opacity:.45;cursor:not-allowed}.profile-message{min-height:20px;margin-top:14px;color:#9fffaa;font-size:12px}.profile-message.error{color:#ff8fab}.privacy-note{padding:12px 14px;border-left:2px solid #a879ff;border-radius:0 8px 8px 0;background:#a879ff0d;color:#9aa6bf;font-size:11px;line-height:1.7}@media(max-width:600px){.profile-page{padding:24px 16px}.profile-form{grid-template-columns:1fr}.field-wide{grid-column:auto}.profile-actions button{flex:1}}
   </style>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="index.html"><span class="brand-flash">FLASH</span><span>ARCADE</span><b>⚡</b></a>
-    <a class="back" href="index.html">← Back to arcade</a>
+    <a class="top-cta" href="index.html">Back to arcade</a>
   </header>
-  <main class="auth-page">
-    <div class="auth-shell">
-      <div class="auth-art"><div class="auth-mark">⚡</div></div>
-      <section class="auth-panel">
-        <a class="auth-back" href="index.html">← All games</a>
-        <p class="eyebrow">PLAYER ACCESS</p>
-        <h1 id="authTitle">Welcome back</h1>
-        <p class="auth-subtitle" id="authSubtitle">Sign in to enter the Flash Arcade demo profile.</p>
-        <div class="auth-tabs">
-          <button class="auth-tab active" id="loginTab" type="button">Sign in</button>
-          <button class="auth-tab" id="registerTab" type="button">Create account</button>
+  <main class="profile-page">
+    <section class="profile-panel">
+      <p class="eyebrow">PLAYER SETTINGS</p>
+      <h1>Choose your player</h1>
+      <p>Profiles stay on this device. Pick an existing player to switch or edit, or create a new arcade identity.</p>
+      <div class="profile-preview">
+        <span class="profile-avatar" id="previewAvatar" aria-hidden="true">⚡</span>
+        <div><p class="eyebrow">ACTIVE PLAYER PREVIEW</p><strong id="previewName">Your player name</strong></div>
+      </div>
+      <form id="profileForm">
+      <div class="profile-form">
+        <div class="field field-wide">
+          <label for="profileSelector">Saved players</label>
+          <select id="profileSelector" aria-label="Select a saved player"></select>
         </div>
-        <form class="auth-form" id="authForm">
-          <div class="field" id="nameField" hidden>
-            <label for="displayName">Player name</label>
-            <input id="displayName" type="text" autocomplete="nickname" maxlength="24" placeholder="NeonPlayer">
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input id="email" type="email" autocomplete="email" required placeholder="player@example.com">
-          </div>
-          <div class="field">
-            <label for="password">Password</label>
-            <input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters">
-          </div>
-          <button class="submit-btn" id="submitBtn" type="submit">ENTER ARCADE</button>
-          <p class="auth-message" id="authMessage" role="status"></p>
-        </form>
-        <p class="auth-note">Static demo only. Credentials are stored in this browser and are not secure. Do not use a real password.</p>
-      </section>
-    </div>
+        <div class="field">
+          <label for="playerNameInput">Player name</label>
+          <input id="playerNameInput" type="text" maxlength="24" required autocomplete="nickname" placeholder="NeonPlayer">
+        </div>
+        <div class="field">
+          <label for="avatarInput">Avatar</label>
+          <select id="avatarInput">
+            <option>⚡</option><option>👾</option><option>🎮</option><option>🚀</option><option>🦊</option><option>🐼</option><option>⭐</option>
+          </select>
+        </div>
+        <div class="field field-wide">
+          <label for="colorInput">Player color</label>
+          <input id="colorInput" type="color" value="#56e5f2">
+        </div>
+      </div>
+      <div class="profile-actions">
+        <button type="submit" class="primary" id="saveProfile">Save profile</button>
+        <button type="button" id="switchProfile">Set active player</button>
+        <button type="button" id="newProfile">New player</button>
+      </div>
+      </form>
+      <p class="profile-message" id="profileMessage" role="status"></p>
+      <p class="privacy-note">This is a local profile, not an account or authentication system. The name, avatar, color, and game scores are saved in this browser only.</p>
+    </section>
   </main>
-  <script>
-    const loginTab=document.getElementById('loginTab'),registerTab=document.getElementById('registerTab');
-    const nameField=document.getElementById('nameField'),displayName=document.getElementById('displayName');
-    const email=document.getElementById('email'),password=document.getElementById('password');
-    const title=document.getElementById('authTitle'),subtitle=document.getElementById('authSubtitle'),submit=document.getElementById('submitBtn');
-    const message=document.getElementById('authMessage'),form=document.getElementById('authForm');
-    let mode='login';
-    function setMode(next){mode=next;loginTab.classList.toggle('active',mode==='login');registerTab.classList.toggle('active',mode==='register');nameField.hidden=mode==='login';displayName.required=mode==='register';password.autocomplete=mode==='login'?'current-password':'new-password';title.textContent=mode==='login'?'Welcome back':'Create your profile';subtitle.textContent=mode==='login'?'Sign in to enter the Flash Arcade demo profile.':'Create a local player profile for this browser.';submit.textContent=mode==='login'?'ENTER ARCADE':'CREATE PLAYER';message.textContent=''}
-    loginTab.onclick=()=>setMode('login');registerTab.onclick=()=>setMode('register');
-    form.onsubmit=e=>{e.preventDefault();message.textContent='';const normalized=email.value.trim().toLowerCase();let accounts=JSON.parse(localStorage.getItem('flashArcadeAccounts')||'{}');
-      if(mode==='register'){if(accounts[normalized]){message.textContent='An account with this email already exists in this browser.';return}accounts[normalized]={name:displayName.value.trim()||'NeonPlayer',password:password.value};localStorage.setItem('flashArcadeAccounts',JSON.stringify(accounts));localStorage.setItem('flashArcadeSession',JSON.stringify({email:normalized,name:accounts[normalized].name}));message.style.color='#9fffaa';message.textContent='Profile created. Entering arcade...';setTimeout(()=>location.href='index.html',700)}
-      else{const account=accounts[normalized];if(!account||account.password!==password.value){message.style.color='#ff8fab';message.textContent='Email or password is incorrect.';return}localStorage.setItem('flashArcadeSession',JSON.stringify({email:normalized,name:account.name}));message.style.color='#9fffaa';message.textContent='Welcome back. Entering arcade...';setTimeout(()=>location.href='index.html',700)}};
-  </script>
+  <script src="js/arcade-core.js"></script>
+  <script src="js/profile.js" defer></script>
 </body>
 </html>

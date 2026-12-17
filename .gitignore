@@ -1,0 +1,32 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor and IDE state
+.vscode/
+.idea/
+*.sublime-workspace
+
+# Temporary and generated files
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+coverage/
+dist/
+node_modules/
+
+# Large source media and 3D authoring files
+*.mp4
+*.mov
+*.webm
+*.mp3
+*.wav
+*.ogg
+*.psd
+*.blend
+*.fbx
+*.glb
+*.obj

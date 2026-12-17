@@ -1,63 +1,74 @@
 # Flash Arcade
 
-Flash Arcade is a responsive collection of free, download-free browser games built with HTML, CSS, and JavaScript.
+Flash Arcade is a responsive, static browser arcade built with vanilla HTML, CSS, and JavaScript. No build step or npm install is required. Games, player profiles, personal bests, recent plays, and sound preferences are stored locally in the browser.
 
-## Play
+## Run the arcade
 
-Run the site locally from the repository root:
+Open `index.html` in a modern browser, or serve this folder with any static web server:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000`.
-
-An internet connection is required only for Google Fonts and the Three.js CDN used by Neon Drive.
+Then visit `http://localhost:8000`. An internet connection is needed for Google Fonts, Three.js (Neon Drive), and chess.js (Royal Chess).
 
 ## Games
 
-| Game | File | Controls |
+| Game | Page | Controls |
 | --- | --- | --- |
-| Neon Drive | `neon-drive.html` | Arrow keys, A/D, or touch buttons |
-| Royal Chess | `chess.html` | Mouse or touch piece movement |
-| Neon Snake | `snake.html` | Arrow keys, WASD, or touch buttons |
-| Neon 2048 | `2048.html` | Arrow keys or swipe |
-| Memory Matrix | `memory.html` | Mouse or touch |
-| 20 mini arcade games | `mini-games.html` | Mouse, touch, or keyboard depending on the game |
+| Neon Drive | `games/neon-drive.html` | Arrow keys / A-D or on-screen controls |
+| Royal Chess | `games/chess.html` | Mouse or touch |
+| Neon Snake | `games/snake.html` | Arrow keys / WASD, swipe, or directional pad |
+| Neon 2048 | `games/2048.html` | Arrow keys or swipe |
+| Memory Matrix | `games/memory.html` | Mouse or touch |
+| Mini arcade | `games/mini-games.html?game=<id>` | Mouse, touch, or keyboard |
 
-The mini-arcade includes Reflex Rush, Target Dash, Tic-Tac-Toe, Rock Paper Blast, Math Sprint, Color Clash, Sequence Recall, Micro Mines, High or Low, Odd One Out, Word Shuffle, Type Blitz, Coin Flip Frenzy, Neon Trivia, Pop the Balloons, Number Guess, Pattern Pulse, Count Challenge, True or False, and Ten Seconds.
+The mini arcade has 20 games: Reflex Rush, Target Dash, Quick Tic-Tac-Toe, Rock Paper Blast, Math Sprint, Color Clash, Sequence Recall, Micro Mines, High or Low, Odd One Out, Word Shuffle, Type Blitz, Coin Flip Frenzy, Neon Trivia, Pop the Balloons, Number Guess, Pattern Pulse, Count Challenge, True or False, and Ten Seconds.
 
-Each game is self-contained and runs directly in the browser. Best scores for 2048 and Snake are saved in `localStorage`.
+## Player profiles and saved data
 
-## Login demo
+Use **Player Settings** from the lobby to create or switch local profiles. Each profile has a name, avatar, and color. The lobby shows recently played games and personal best scores. Game records are kept per profile; the global mute preference is shared across profiles. Nothing is sent to a server.
 
-`login.html` provides a front-end sign-in and account creation demonstration. It stores demo account details and the current session in browser `localStorage`.
+Browser storage is not encrypted or synced. Clearing site data removes profiles and scores. The profile feature is not authentication and should not be used to store sensitive information.
 
-This is a static-site prototype, not production authentication. Never use real passwords or sensitive personal information with this demo.
+## Project layout
 
-## Project structure
+```text
+flash-arcade/
+├── index.html
+├── login.html
+├── README.md
+├── .gitignore
+├── css/
+│   ├── style.css
+│   ├── lobby.css
+│   ├── game-ui.css
+│   ├── chess.css
+│   ├── mini-games.css
+│   └── neon-drive.css
+├── js/
+│   ├── arcade-core.js
+│   ├── lobby.js
+│   ├── profile.js
+│   ├── chess.js
+│   ├── mini-games.js
+│   └── neon-drive.js
+└── games/
+    ├── 2048.html
+    ├── chess.html
+    ├── memory.html
+    ├── mini-games.html
+    ├── neon-drive.html
+    └── snake.html
+```
 
-- `index.html` - homepage and game catalog
-- `style.css` - shared desktop and mobile styles
-- `game-ui.css` - shared visual theme for every game screen
-- `login.html` - static login and registration demo
-- `neon-drive.html` - 3D driving game
-- `chess.html` - local two-player chess
-- `snake.html` - arcade Snake
-- `2048.html` - tile-merging puzzle
-- `memory.html` - matching-pairs card game
-- `mini-games.html` - 20 quick, browser-based mini games
+## Deploy
 
-## Deploy to GitHub Pages
+Flash Arcade can be hosted on any static host, including GitHub Pages:
 
-1. Push the repository to the `main` branch.
+1. Push the repository to GitHub.
 2. Open **Settings → Pages**.
-3. Set **Source** to **Deploy from a branch**.
-4. Select `main` and `/ (root)`.
-5. Open the URL shown by GitHub Pages.
+3. Choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
+4. Open the published Pages URL.
 
-## Notes
-
-- The login flow is intentionally local and educational.
-- For production use, replace it with server-side authentication and secure password hashing.
-- Add a Privacy Policy and Terms page before collecting real user data or enabling advertising.
+The site has no server-side code, build pipeline, or package dependencies.

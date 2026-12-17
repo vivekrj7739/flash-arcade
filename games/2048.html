@@ -4,31 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Neon 2048 — Flash Arcade</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../css/style.css">
   <style>
     .game-wrap{max-width:620px;margin:35px auto;padding:0 20px}.game-head{display:flex;justify-content:space-between;align-items:center}.game-head h1{font:700 24px Orbitron;margin:0}.back{color:var(--cyan);font-size:13px}.top-scores{display:flex;gap:8px}.top-scores span{background:#151e32;border:1px solid #ffffff18;border-radius:8px;padding:9px 12px;text-align:center;font:700 11px Orbitron}.top-scores b{display:block;color:var(--cyan);font-size:16px;margin-top:3px}.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px;padding:10px;border-radius:12px;background:#11182a;border:1px solid #56e5f255;touch-action:none}.tile{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;background:#1a2440;font:800 clamp(22px,8vw,42px) Orbitron;color:#fff;transition:.12s}.tile[data-value="2"]{background:#28475c}.tile[data-value="4"]{background:#3a6680}.tile[data-value="8"]{background:#315b9a}.tile[data-value="16"]{background:#5259a8}.tile[data-value="32"]{background:#7b59a8}.tile[data-value="64"]{background:#a75a9d}.tile[data-value="128"]{background:#ca7187}.tile[data-value="256"]{background:#d89267}.tile[data-value="512"]{background:#b9a25f}.tile[data-value="1024"]{background:#79a85d}.tile[data-value="2048"]{background:linear-gradient(135deg,#56e5f2,#a879ff);color:#08111b}.actions{display:flex;justify-content:space-between;align-items:center;margin-top:12px}.actions button{border:0;border-radius:8px;background:#56e5f2;color:#08111b;font-weight:800;padding:11px 14px}.controls{color:var(--muted);font-size:12px}
   </style>
-  <link rel="stylesheet" href="game-ui.css">
+  <link rel="stylesheet" href="../css/game-ui.css">
 </head>
 <body class="arcade-game">
-  <header class="topbar"><a class="brand" href="index.html"><span class="brand-flash">FLASH</span><span>ARCADE</span><b>⚡</b></a><a class="back" href="index.html">← All games</a></header>
+  <div id="arcade-shell"></div>
   <main class="game-wrap">
     <div class="game-head"><div><p class="eyebrow">PUZZLE</p><h1>NEON 2048</h1></div><div class="top-scores"><span>SCORE<b id="score">0</b></span><span>BEST<b id="best">0</b></span></div></div>
     <div class="board" id="board"></div>
-    <div class="actions"><p class="controls">Use arrow keys or swipe to merge tiles.</p><button id="restart">NEW GAME</button></div>
+    <div class="actions"><p class="controls">Use arrow keys or swipe to merge tiles.</p></div>
   </main>
+  <script src="../js/arcade-core.js"></script>
   <script>
     const boardEl=document.getElementById('board'),scoreEl=document.getElementById('score'),bestEl=document.getElementById('best');
-    let board,score,best=Number(localStorage.getItem('flash2048Best')||0);bestEl.textContent=best;
-    function reset(){board=Array.from({length:4},()=>Array(4).fill(0));score=0;scoreEl.textContent=0;addTile();addTile();render()}
+    let board,score,best=ArcadeCore.getGameRecord('2048').best,arcade;bestEl.textContent=best;
+    function reset(){board=Array.from({length:4},()=>Array(4).fill(0));score=0;scoreEl.textContent=0;arcade.setScore(0,{sound:false});addTile();addTile();render()}
     function addTile(){const empty=[];board.forEach((r,y)=>r.forEach((v,x)=>{if(!v)empty.push({x,y})}));if(!empty.length)return;const p=empty[Math.floor(Math.random()*empty.length)];board[p.y][p.x]=Math.random()<.9?2:4}
     function render(){boardEl.innerHTML='';board.flat().forEach(v=>{const tile=document.createElement('div');tile.className='tile';tile.dataset.value=v||'';tile.textContent=v||'';boardEl.appendChild(tile)})}
     function slide(row){let compact=row.filter(Boolean),out=[];for(let i=0;i<compact.length;i++){if(compact[i]===compact[i+1]){const merged=compact[i]*2;out.push(merged);score+=merged;i++}else out.push(compact[i])}while(out.length<4)out.push(0);return out}
-    function move(dir){const before=JSON.stringify(board);for(let i=0;i<4;i++){let line;if(dir==='left'||dir==='right'){line=[...board[i]];if(dir==='right')line.reverse();line=slide(line);if(dir==='right')line.reverse();board[i]=line}else{line=board.map(row=>row[i]);if(dir==='down')line.reverse();line=slide(line);if(dir==='down')line.reverse();line.forEach((v,y)=>board[y][i]=v)}}if(JSON.stringify(board)!==before){addTile();scoreEl.textContent=score;if(score>best){best=score;bestEl.textContent=best;localStorage.setItem('flash2048Best',best)}render();if(!canMove())setTimeout(()=>alert('No more moves! Final score: '+score),100)}}
+    function move(dir){const before=JSON.stringify(board),previousScore=score;for(let i=0;i<4;i++){let line;if(dir==='left'||dir==='right'){line=[...board[i]];if(dir==='right')line.reverse();line=slide(line);if(dir==='right')line.reverse();board[i]=line}else{line=board.map(row=>row[i]);if(dir==='down')line.reverse();line=slide(line);if(dir==='down')line.reverse();line.forEach((v,y)=>board[y][i]=v)}}if(JSON.stringify(board)!==before){addTile();scoreEl.textContent=score;const record=arcade.setScore(score,{sound:score>previousScore});best=record.best;bestEl.textContent=best;render();if(!canMove()){arcade.finish('gameover');setTimeout(()=>alert('No more moves! Final score: '+score),100)}}}
     function canMove(){for(let y=0;y<4;y++)for(let x=0;x<4;x++){if(!board[y][x])return true;if(x<3&&board[y][x]===board[y][x+1])return true;if(y<3&&board[y][x]===board[y+1][x])return true}return false}
     addEventListener('keydown',e=>{const dirs={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'};if(dirs[e.key]){e.preventDefault();move(dirs[e.key])}});
     let sx=0,sy=0;boardEl.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});boardEl.addEventListener('pointerup',e=>{const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<30)return;if(Math.abs(dx)>Math.abs(dy))move(dx>0?'right':'left');else move(dy>0?'down':'up')});
-    document.getElementById('restart').onclick=reset;reset();
+    arcade=ArcadeCore.initGame({id:'2048',title:'Neon 2048',restart:reset});reset();
   </script>
 </body>
 </html>

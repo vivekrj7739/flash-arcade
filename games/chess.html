@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Royal Chess 3D — Flash Arcade</title>
+
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/game-ui.css">
+  <link rel="stylesheet" href="../css/chess.css">
+</head>
+<body class="arcade-game">
+
+<div id="arcade-shell"></div>
+
+<main class="app">
+  <section class="stage">
+    <!-- Top Player (Black by default) -->
+    <div class="player-bar" id="topBar">
+      <div class="p-info">
+        <div class="p-avatar b" id="topAvatar">♚</div>
+        <div class="p-meta">
+          <div class="p-name" id="topName">Player 2</div>
+          <div class="p-cap" id="topCap"></div>
+        </div>
+      </div>
+      <div class="clock" id="topClock">∞</div>
+    </div>
+
+    <!-- 3D Metallic Chessboard -->
+    <div class="board-perspective">
+      <div class="steel-frame tilt-3d" id="steelFrame">
+        <div id="board" class="board"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Player (White by default) -->
+    <div class="player-bar active" id="botBar">
+      <div class="p-info">
+        <div class="p-avatar w" id="botAvatar">♔</div>
+        <div class="p-meta">
+          <div class="p-name" id="botName">Player 1</div>
+          <div class="p-cap" id="botCap"></div>
+        </div>
+      </div>
+      <div class="clock" id="botClock">∞</div>
+    </div>
+  </section>
+
+  <aside class="sidebar">
+    <div class="card">
+      <p class="status-title" id="modeBadge">ROYAL CHESS</p>
+      <p id="status">White to move</p>
+    </div>
+
+    <div class="card">
+      <div class="controls">
+        <button class="action primary full" id="openSetup">New Match / Setup</button>
+        <button class="action" id="undo">↶ Undo</button>
+        <button class="action" id="flip">⇅ Flip</button>
+        <button class="action" id="toggle3d">3D View: ON</button>
+        <button class="action" id="soundBtn" data-global-mute data-mute-on-text="🔊 SFX: ON" data-mute-off-text="🔇 SFX: OFF">🔊 SFX: ON</button>
+        <button class="action danger full" id="resign">⚑ Resign</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="status-title">MOVE HISTORY</p>
+      <div class="moves-list" id="moves">Moves will appear here.</div>
+    </div>
+  </aside>
+</main>
+
+<!-- Game Setup Modal -->
+<div class="modal" id="setupModal">
+  <div class="modal-card">
+    <h2>ROYAL CHESS</h2>
+    <p class="modal-sub">Choose your mode, players, and time control.</p>
+
+    <div class="field">
+      <label>GAME MODE</label>
+      <div class="seg" id="modeSeg">
+        <button type="button" data-mode="ai" class="active">🤖 Play vs AI</button>
+        <button type="button" data-mode="pvp">👥 Play vs Person</button>
+      </div>
+    </div>
+
+    <div class="field" id="diffField">
+      <label>AI DIFFICULTY</label>
+      <div class="seg seg-3" id="diffSeg">
+        <button type="button" data-diff="1">Easy</button>
+        <button type="button" data-diff="2" class="active">Medium</button>
+        <button type="button" data-diff="3">Hard</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>TIME CONTROL</label>
+      <div class="seg seg-3" id="timeSeg">
+        <button type="button" data-time="0">Unlimited</button>
+        <button type="button" data-time="60">1 min</button>
+        <button type="button" data-time="180">3 min</button>
+        <button type="button" data-time="300" class="active">5 min</button>
+        <button type="button" data-time="600">10 min</button>
+        <button type="button" data-time="900">15 min</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>PLAYER 1 (WHITE)</label>
+      <input type="text" id="p1Input" value="Player 1" maxlength="20">
+    </div>
+
+    <div class="field" id="p2Field" style="display:none">
+      <label>PLAYER 2 (BLACK)</label>
+      <input type="text" id="p2Input" value="Player 2" maxlength="20">
+    </div>
+
+    <button class="start-btn" id="startMatch" type="button">START MATCH</button>
+  </div>
+</div>
+
+<!-- Pawn Promotion Modal -->
+<div class="modal hidden" id="promoModal">
+  <div class="modal-card" style="text-align:center">
+    <h2>PROMOTE PAWN</h2>
+    <p class="modal-sub">Choose a piece</p>
+    <div class="promo-grid" id="promoGrid"></div>
+  </div>
+</div>
+
+<script src="../js/arcade-core.js"></script>
+<script type="module" src="../js/chess.js"></script>
+</body>
+</html>
