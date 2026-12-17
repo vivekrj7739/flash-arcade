@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Royal Chess 3D — Flash Arcade</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-top: #07121e;
+  --bg-mid: #10253a;
+  --bg-bot: #060d16;
+  --steel-1: #d4dce3;
+  --steel-2: #8c9aa6;
+  --steel-3: #4b5763;
+  --panel: rgba(11, 22, 36, 0.88);
+  --border: rgba(130, 175, 210, 0.25);
+  --cyan: #56e5f2;
+  --gold: #f5c85b;
+  --danger: #ff4d6d;
+  --text: #eef4fa;
+  --muted: #8ea4ba;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; min-height: 100%; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--text);
+  background: radial-gradient(ellipse at 50% 38%, #1d3c5a 0%, #0d1d2e 45%, #050c14 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Topbar */
+.topbar {
+  height: 60px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  background: rgba(6, 13, 22, 0.65);
+  backdrop-filter: blur(8px);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 800 15px 'Orbitron', sans-serif;
+  letter-spacing: 1px;
+  color: #fff;
+  text-decoration: none;
+}
+.brand span.flash { color: var(--cyan); }
+.brand b { color: var(--gold); font-size: 18px; }
+.top-links { display: flex; gap: 12px; align-items: center; }
+.back-link {
+  color: var(--cyan);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Main Layout */
+.app {
+  width: min(100%, 1140px);
+  margin: auto;
+  padding: 18px 16px 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 22px;
+  align-items: start;
+}
+
+/* Board Stage (Brushed Steel Aesthetic) */
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.player-bar {
+  width: min(100%, 580px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 14px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.player-bar.active {
+  border-color: var(--cyan);
+  box-shadow: 0 0 18px rgba(86, 229, 242, 0.2);
+}
+.p-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.p-avatar {
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  display: grid; place-items: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.p-avatar.w { background: linear-gradient(145deg, #ffffff, #cfd8e3); color: #111; }
+.p-avatar.b { background: linear-gradient(145deg, #2c3844, #0d1217); color: #f5f7fa; border: 1px solid #4d5c6b; }
+.p-meta { min-width: 0; }
+.p-name { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p-cap { font-size: 13px; color: var(--muted); min-height: 17px; letter-spacing: 1px; }
+.clock {
+  font: 700 18px 'Orbitron', monospace;
+  background: rgba(5, 11, 18, 0.85);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 7px;
+  padding: 6px 12px;
+  min-width: 82px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+.clock.low { color: var(--danger); border-color: var(--danger); animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: 0.6; } }
+
+/* 3D Metallic Frame */
+.board-perspective {
+  width: min(100%, 580px);
+  perspective: 1100px;
+  display: flex;
+  justify-content: center;
+}
+.steel-frame {
+  width: 100%;
+  padding: clamp(14px, 3.6vw, 32px);
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,0.08) 0%, transparent 62%),
+    linear-gradient(145deg, #b8c2ca 0%, #8e9ba6 22%, #a8b4be 48%, #6e7b86 78%, #9aa6b0 100%);
+  box-shadow:
+    0 28px 65px rgba(0, 0, 0, 0.72),
+    inset 0 2px 3px rgba(255,255,255,0.65),
+    inset 0 -3px 6px rgba(0,0,0,0.45);
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.steel-frame.tilt-3d {
+  transform: rotateX(22deg) scale(0.96);
+}
+.steel-frame::before {
+  content: "";
+  position: absolute;
+  inset: clamp(7px, 1.8vw, 15px);
+  border: 1.5px solid rgba(40, 50, 60, 0.45);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width: 100%;
+  aspect-ratio: 1;
+  border: 3px solid #2b323a;
+  box-shadow: 0 0 0 2px rgba(245, 235, 210, 0.55), 0 10px 25px rgba(0,0,0,0.55);
+  overflow: hidden;
+  background: #0d1014;
+}
+
+.square {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.square.light {
+  background: linear-gradient(135deg, #f7f9fb 0%, #e1e6eb 100%);
+}
+.square.dark {
+  background: linear-gradient(135deg, #1b2026 0%, #090c10 100%);
+}
+.square.last-move {
+  box-shadow: inset 0 0 0 4px rgba(86, 229, 242, 0.72);
+}
+.square.selected {
+  box-shadow: inset 0 0 0 4px #f5c85b, inset 0 0 18px rgba(245, 200, 91, 0.45);
+}
+.square.in-check {
+  background: radial-gradient(circle, rgba(255, 77, 109, 0.9) 0%, rgba(160, 15, 40, 0.85) 100%) !important;
+}
+.square.target::after {
+  content: "";
+  position: absolute;
+  width: 28%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(86, 229, 242, 0.75);
+  box-shadow: 0 0 8px rgba(86, 229, 242, 0.9);
+  pointer-events: none;
+}
+.square.capture::after {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 77, 109, 0.88);
+  pointer-events: none;
+}
+
+.coord {
+  position: absolute;
+  font-size: 9px;
+  font-weight: 700;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.square.light .coord { color: #222; }
+.square.dark .coord { color: #d8e2ec; }
+.coord.rank { top: 2px; left: 3px; }
+.coord.file { bottom: 2px; right: 3px; }
+
+/* 3D Sculpted Piece Styling */
+.piece {
+  font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", serif;
+  font-size: clamp(26px, 6.2vw, 48px);
+  line-height: 1;
+  position: relative;
+  z-index: 2;
+  transition: transform .12s ease;
+}
+.piece.w {
+  color: #f8fafc;
+  text-shadow:
+    0 1px 0 #d5dde5,
+    0 2px 0 #9aa8b6,
+    0 4px 5px rgba(0, 0, 0, 0.58),
+    0 0 2px #1a222a;
+}
+.piece.b {
+  color: #161b22;
+  text-shadow:
+    0 1px 0 rgba(255,255,255,0.22),
+    0 3px 5px rgba(0, 0, 0, 0.75);
+  filter: drop-shadow(0 0 1px rgba(255,255,255,0.28));
+}
+.square:hover .piece { transform: translateY(-2px) scale(1.06); }
+
+/* Right Side Panel */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  backdrop-filter: blur(8px);
+}
+.status-title {
+  font: 700 11px 'Orbitron', sans-serif;
+  letter-spacing: 1.5px;
+  color: var(--cyan);
+  margin: 0 0 6px;
+}
+#status {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+button.action {
+  background: rgba(23, 39, 58, 0.9);
+  color: var(--text);
+  border: 1px solid rgba(130, 175, 210, 0.28);
+  border-radius: 8px;
+  padding: 10px 10px;
+  font: 600 12px 'Inter', sans-serif;
+  cursor: pointer;
+  transition: border-color .15s, background .15s, transform .1s;
+}
+button.action:hover:not(:disabled) {
+  border-color: var(--cyan);
+  background: rgba(34, 58, 84, 0.95);
+}
+button.action:active:not(:disabled) { transform: scale(0.97); }
+button.action:disabled { opacity: 0.4; cursor: not-allowed; }
+button.action.primary {
+  background: linear-gradient(135deg, #56e5f2, #38b6d9);
+  color: #06131f;
+  border-color: transparent;
+  font-weight: 800;
+}
+button.action.danger { color: #ff8aa0; }
+button.action.full { grid-column: 1 / -1; }
+
+.moves-list {
+  max-height: 220px;
+  overflow-y: auto;
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  color: #cddae6;
+}
+.move-row {
+  display: grid;
+  grid-template-columns: 28px 1fr 1fr;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 5px;
+  background: rgba(255,255,255,0.03);
+}
+.move-num { color: var(--muted); font-weight: 600; }
+
+/* Setup & Result Overlays */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(4, 10, 18, 0.82);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.modal.hidden { display: none; }
+.modal-card {
+  width: min(100%, 440px);
+  background: linear-gradient(160deg, #122437, #09131f);
+  border: 1px solid rgba(86, 229, 242, 0.35);
+  border-radius: 16px;
+  padding: 24px 22px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+}
+.modal-card h2 {
+  font: 800 22px 'Orbitron', sans-serif;
+  margin: 0 0 6px;
+  letter-spacing: 1px;
+}
+.modal-sub { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
+.field { margin-bottom: 14px; }
+.field label {
+  display: block;
+  font: 700 11px 'Orbitron', sans-serif;
+  letter-spacing: 1px;
+  color: var(--cyan);
+  margin-bottom: 7px;
+}
+.seg {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.seg-3 { grid-template-columns: repeat(3, 1fr); }
+.seg button {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.14);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 10px 8px;
+  font: 600 13px 'Inter', sans-serif;
+  cursor: pointer;
+}
+.seg button.active {
+  background: rgba(86, 229, 242, 0.16);
+  border-color: var(--cyan);
+  color: #fff;
+}
+.field input[type="text"] {
+  width: 100%;
+  background: rgba(5, 11, 18, 0.8);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #fff;
+  font: 500 14px 'Inter', sans-serif;
+}
+.field input[type="text"]:focus { outline: none; border-color: var(--cyan); }
+.start-btn {
+  width: 100%;
+  margin-top: 6px;
+  padding: 13px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #56e5f2, #36b0d6);
+  color: #06131f;
+  font: 800 14px 'Orbitron', sans-serif;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+.promo-btn {
+  font-size: 42px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  cursor: pointer;
+}
+.promo-btn:hover { border-color: var(--cyan); }
+
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr; }
+  .steel-frame.tilt-3d { transform: rotateX(12deg) scale(0.98); }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="flash">FLASH</span><span>ARCADE</span><b>⚡</b></a>
+  <div class="top-links">
+    <a class="back-link" href="index.html">← All games</a>
+  </div>
+</header>
+
+<main class="app">
+  <section class="stage">
+    <!-- Top Player (Black by default) -->
+    <div class="player-bar" id="topBar">
+      <div class="p-info">
+        <div class="p-avatar b" id="topAvatar">♚</div>
+        <div class="p-meta">
+          <div class="p-name" id="topName">Player 2</div>
+          <div class="p-cap" id="topCap"></div>
+        </div>
+      </div>
+      <div class="clock" id="topClock">∞</div>
+    </div>
+
+    <!-- 3D Metallic Chessboard -->
+    <div class="board-perspective">
+      <div class="steel-frame tilt-3d" id="steelFrame">
+        <div id="board" class="board"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Player (White by default) -->
+    <div class="player-bar active" id="botBar">
+      <div class="p-info">
+        <div class="p-avatar w" id="botAvatar">♔</div>
+        <div class="p-meta">
+          <div class="p-name" id="botName">Player 1</div>
+          <div class="p-cap" id="botCap"></div>
+        </div>
+      </div>
+      <div class="clock" id="botClock">∞</div>
+    </div>
+  </section>
+
+  <aside class="sidebar">
+    <div class="card">
+      <p class="status-title" id="modeBadge">ROYAL CHESS</p>
+      <p id="status">White to move</p>
+    </div>
+
+    <div class="card">
+      <div class="controls">
+        <button class="action primary full" id="openSetup">New Match / Setup</button>
+        <button class="action" id="undo">↶ Undo</button>
+        <button class="action" id="flip">⇅ Flip</button>
+        <button class="action" id="toggle3d">3D View: ON</button>
+        <button class="action" id="soundBtn">🔊 SFX: ON</button>
+        <button class="action danger full" id="resign">⚑ Resign</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="status-title">MOVE HISTORY</p>
+      <div class="moves-list" id="moves">Moves will appear here.</div>
+    </div>
+  </aside>
+</main>
+
+<!-- Game Setup Modal -->
+<div class="modal" id="setupModal">
+  <div class="modal-card">
+    <h2>ROYAL CHESS</h2>
+    <p class="modal-sub">Choose your mode, players, and time control.</p>
+
+    <div class="field">
+      <label>GAME MODE</label>
+      <div class="seg" id="modeSeg">
+        <button type="button" data-mode="ai" class="active">🤖 Play vs AI</button>
+        <button type="button" data-mode="pvp">👥 Play vs Person</button>
+      </div>
+    </div>
+
+    <div class="field" id="diffField">
+      <label>AI DIFFICULTY</label>
+      <div class="seg seg-3" id="diffSeg">
+        <button type="button" data-diff="1">Easy</button>
+        <button type="button" data-diff="2" class="active">Medium</button>
+        <button type="button" data-diff="3">Hard</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>TIME CONTROL</label>
+      <div class="seg seg-3" id="timeSeg">
+        <button type="button" data-time="0">Unlimited</button>
+        <button type="button" data-time="60">1 min</button>
+        <button type="button" data-time="180">3 min</button>
+        <button type="button" data-time="300" class="active">5 min</button>
+        <button type="button" data-time="600">10 min</button>
+        <button type="button" data-time="900">15 min</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>PLAYER 1 (WHITE)</label>
+      <input type="text" id="p1Input" value="Player 1" maxlength="20">
+    </div>
+
+    <div class="field" id="p2Field" style="display:none">
+      <label>PLAYER 2 (BLACK)</label>
+      <input type="text" id="p2Input" value="Player 2" maxlength="20">
+    </div>
+
+    <button class="start-btn" id="startMatch" type="button">START MATCH</button>
+  </div>
+</div>
+
+<!-- Pawn Promotion Modal -->
+<div class="modal hidden" id="promoModal">
+  <div class="modal-card" style="text-align:center">
+    <h2>PROMOTE PAWN</h2>
+    <p class="modal-sub">Choose a piece</p>
+    <div class="promo-grid" id="promoGrid"></div>
+  </div>
+</div>
+
+<script type="module">
+import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm";
+
+const game = new Chess();
+
+// DOM Elements
+const boardEl = document.getElementById("board");
+const steelFrame = document.getElementById("steelFrame");
+const statusEl = document.getElementById("status");
+const modeBadge = document.getElementById("modeBadge");
+const movesEl = document.getElementById("moves");
+const setupModal = document.getElementById("setupModal");
+const promoModal = document.getElementById("promoModal");
+const promoGrid = document.getElementById("promoGrid");
+
+const topBar = document.getElementById("topBar");
+const botBar = document.getElementById("botBar");
+const topName = document.getElementById("topName");
+const botName = document.getElementById("botName");
+const topAvatar = document.getElementById("topAvatar");
+const botAvatar = document.getElementById("botAvatar");
+const topCap = document.getElementById("topCap");
+const botCap = document.getElementById("botCap");
+const topClock = document.getElementById("topClock");
+const botClock = document.getElementById("botClock");
+
+const glyph = {
+  wk:"♔", wq:"♕", wr:"♖", wb:"♗", wn:"♘", wp:"♙",
+  bk:"♚", bq:"♛", br:"♜", bb:"♝", bn:"♞", bp:"♟︎"
+};
+const valMap = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+
+// Settings & State
+let mode = "ai"; // "ai" | "pvp"
+let aiDiff = 2;  // 1 | 2 | 3
+let timeLimit = 300; // seconds (0 = unlimited)
+let p1Name = "Player 1";
+let p2Name = "Royal AI";
+
+let selected = null;
+let legalTargets = [];
+let flipped = false;
+let lastMove = null;
+let view3d = true;
+let sfxOn = true;
+let gameOverReason = null;
+let pendingPromo = null;
+let aiThinking = false;
+
+let wTime = 300, bTime = 300;
+let timerId = null;
+
+// Web Audio Synth
+let audioCtx = null;
+function playTone(freq, dur = 0.08, type = "sine", vol = 0.07) {
+  if (!sfxOn) return;
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  const o = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  o.type = type;
+  o.frequency.value = freq;
+  g.gain.setValueAtTime(vol, audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(); o.stop(audioCtx.currentTime + dur);
+}
+function playMoveSound(moveObj) {
+  if (game.isCheck()) playTone(560, 0.14, "triangle", 0.09);
+  else if (moveObj.captured) playTone(190, 0.1, "square", 0.07);
+  else playTone(320, 0.06, "sine", 0.06);
+}
+
+// Setup UI interactions
+document.querySelectorAll("#modeSeg button").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("#modeSeg button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    mode = btn.dataset.mode;
+    document.getElementById("diffField").style.display = mode === "ai" ? "block" : "none";
+    document.getElementById("p2Field").style.display = mode === "pvp" ? "block" : "none";
+  };
+});
+document.querySelectorAll("#diffSeg button").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("#diffSeg button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    aiDiff = Number(btn.dataset.diff);
+  };
+});
+document.querySelectorAll("#timeSeg button").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("#timeSeg button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    timeLimit = Number(btn.dataset.time);
+  };
+});
+
+document.getElementById("startMatch").onclick = () => {
+  p1Name = document.getElementById("p1Input").value.trim() || "Player 1";
+  if (mode === "ai") {
+    const label = aiDiff === 1 ? "Easy" : aiDiff === 2 ? "Medium" : "Hard";
+    p2Name = `Royal AI (${label})`;
+  } else {
+    p2Name = document.getElementById("p2Input").value.trim() || "Player 2";
+  }
+  setupModal.classList.add("hidden");
+  startNewGame();
+};
+
+document.getElementById("openSetup").onclick = () => {
+  stopTimer();
+  setupModal.classList.remove("hidden");
+};
+
+// Clock logic
+function fmtTime(sec) {
+  if (timeLimit === 0) return "∞";
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${m}:${String(r).padStart(2, "0")}`;
+}
+function stopTimer() {
+  if (timerId) clearInterval(timerId);
+  timerId = null;
+}
+function startTimer() {
+  stopTimer();
+  if (timeLimit === 0) return;
+  timerId = setInterval(() => {
+    if (game.isGameOver() || gameOverReason) { stopTimer(); return; }
+    if (game.turn() === "w") {
+      wTime -= 1;
+      if (wTime <= 0) { wTime = 0; gameOverReason = `Time out! ${p2Name} wins!`; stopTimer(); updateInfo(); }
+    } else {
+      bTime -= 1;
+      if (bTime <= 0) { bTime = 0; gameOverReason = `Time out! ${p1Name} wins!`; stopTimer(); updateInfo(); }
+    }
+    updateClocks();
+  }, 1000);
+}
+function updateClocks() {
+  const wStr = fmtTime(wTime);
+  const bStr = fmtTime(bTime);
+  if (flipped) {
+    topClock.textContent = wStr;
+    botClock.textContent = bStr;
+    topClock.classList.toggle("low", timeLimit > 0 && wTime <= 15);
+    botClock.classList.toggle("low", timeLimit > 0 && bTime <= 15);
+  } else {
+    topClock.textContent = bStr;
+    botClock.textContent = wStr;
+    topClock.classList.toggle("low", timeLimit > 0 && bTime <= 15);
+    botClock.classList.toggle("low", timeLimit > 0 && wTime <= 15);
+  }
+}
+
+// Game Reset
+function startNewGame() {
+  game.reset();
+  selected = null;
+  legalTargets = [];
+  lastMove = null;
+  gameOverReason = null;
+  aiThinking = false;
+  wTime = timeLimit;
+  bTime = timeLimit;
+  modeBadge.textContent = mode === "ai" ? "VS AI" : "2 PLAYERS";
+  render();
+  startTimer();
+}
+
+// Captured pieces helper
+function getCaptured() {
+  const start = { p:8, n:2, b:2, r:2, q:1 };
+  const currW = { p:0, n:0, b:0, r:0, q:0 };
+  const currB = { p:0, n:0, b:0, r:0, q:0 };
+  for (const row of game.board()) {
+    for (const sq of row) {
+      if (!sq || sq.type === "k") continue;
+      if (sq.color === "w") currW[sq.type]++;
+      else currB[sq.type]++;
+    }
+  }
+  const order = ["q","r","b","n","p"];
+  let wLost = "", bLost = "", wMat = 0, bMat = 0;
+  for (const t of order) {
+    const wl = start[t] - currW[t];
+    const bl = start[t] - currB[t];
+    wLost += glyph["w" + t].repeat(wl);
+    bLost += glyph["b" + t].repeat(bl);
+    wMat += currW[t] * valMap[t];
+    bMat += currB[t] * valMap[t];
+  }
+  const diff = wMat - bMat;
+  return {
+    whiteCap: bLost + (diff > 0 ? ` +${diff}` : ""),
+    blackCap: wLost + (diff < 0 ? ` +${Math.abs(diff)}` : "")
+  };
+}
+
+function findKingSquare(color) {
+  for (const row of game.board()) {
+    for (const sq of row) {
+      if (sq && sq.type === "k" && sq.color === color) return sq.square;
+    }
+  }
+  return null;
+}
+
+function render() {
+  boardEl.innerHTML = "";
+  const files = flipped ? [7,6,5,4,3,2,1,0] : [0,1,2,3,4,5,6,7];
+  const ranks = flipped ? [1,2,3,4,5,6,7,8] : [8,7,6,5,4,3,2,1];
+  const checkSq = game.isCheck() ? findKingSquare(game.turn()) : null;
+
+  ranks.forEach((rank, rIdx) => {
+    files.forEach((file, fIdx) => {
+      const name = "abcdefgh"[file] + rank;
+      const piece = game.get(name);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "square " + ((file + rank) % 2 ? "dark" : "light");
+
+      if (lastMove && (name === lastMove.from || name === lastMove.to)) btn.classList.add("last-move");
+      if (selected === name) btn.classList.add("selected");
+      if (checkSq === name) btn.classList.add("in-check");
+      if (legalTargets.includes(name)) btn.classList.add(piece ? "capture" : "target");
+
+      if (fIdx === 0) {
+        const cr = document.createElement("span");
+        cr.className = "coord rank"; cr.textContent = rank;
+        btn.appendChild(cr);
+      }
+      if (rIdx === 7) {
+        const cf = document.createElement("span");
+        cf.className = "coord file"; cf.textContent = "abcdefgh"[file];
+        btn.appendChild(cf);
+      }
+
+      if (piece) {
+        const span = document.createElement("span");
+        span.className = `piece ${piece.color}`;
+        span.textContent = glyph[piece.color + piece.type];
+        btn.appendChild(span);
+      }
+
+      btn.addEventListener("click", () => onSquareClick(name));
+      boardEl.appendChild(btn);
+    });
+  });
+
+  updateInfo();
+}
+
+function updateInfo() {
+  const cap = getCaptured();
+  if (flipped) {
+    topName.textContent = p1Name; topAvatar.textContent = "♔"; topAvatar.className = "p-avatar w"; topCap.textContent = cap.whiteCap;
+    botName.textContent = p2Name; botAvatar.textContent = "♚"; botAvatar.className = "p-avatar b"; botCap.textContent = cap.blackCap;
+    topBar.classList.toggle("active", game.turn() === "w" && !gameOverReason && !game.isGameOver());
+    botBar.classList.toggle("active", game.turn() === "b" && !gameOverReason && !game.isGameOver());
+  } else {
+    topName.textContent = p2Name; topAvatar.textContent = "♚"; topAvatar.className = "p-avatar b"; topCap.textContent = cap.blackCap;
+    botName.textContent = p1Name; botAvatar.textContent = "♔"; botAvatar.className = "p-avatar w"; botCap.textContent = cap.whiteCap;
+    topBar.classList.toggle("active", game.turn() === "b" && !gameOverReason && !game.isGameOver());
+    botBar.classList.toggle("active", game.turn() === "w" && !gameOverReason && !game.isGameOver());
+  }
+
+  updateClocks();
+
+  let msg;
+  if (gameOverReason) {
+    msg = gameOverReason;
+  } else if (game.isCheckmate()) {
+    const winner = game.turn() === "w" ? p2Name : p1Name;
+    msg = `Checkmate! ${winner} wins!`;
+    stopTimer();
+  } else if (game.isStalemate()) {
+    msg = "Draw — Stalemate"; stopTimer();
+  } else if (game.isDraw()) {
+    msg = "Game Draw!"; stopTimer();
+  } else {
+    const turnName = game.turn() === "w" ? p1Name : p2Name;
+    msg = `${turnName} to move` + (game.isCheck() ? " — CHECK!" : "");
+    if (aiThinking) msg = `${p2Name} thinking...`;
+  }
+  statusEl.textContent = msg;
+
+  const history = game.history();
+  movesEl.innerHTML = "";
+  if (!history.length) {
+    movesEl.textContent = "Moves will appear here.";
+  } else {
+    for (let i = 0; i < history.length; i += 2) {
+      const row = document.createElement("div");
+      row.className = "move-row";
+      row.innerHTML = `<span class="move-num">${Math.floor(i/2)+1}.</span><span>${history[i]}</span><span>${history[i+1] || ""}</span>`;
+      movesEl.appendChild(row);
+    }
+    movesEl.scrollTop = movesEl.scrollHeight;
+  }
+}
+
+function executeMove(from, to, promotion) {
+  try {
+    const played = game.move({ from, to, ...(promotion ? { promotion } : {}) });
+    lastMove = { from: played.from, to: played.to };
+    playMoveSound(played);
+  } catch (e) {}
+  selected = null;
+  legalTargets = [];
+  render();
+
+  if (mode === "ai" && game.turn() === "b" && !game.isGameOver() && !gameOverReason) {
+    aiThinking = true;
+    updateInfo();
+    setTimeout(makeAIMove, 260);
+  }
+}
+
+function onSquareClick(square) {
+  if (game.isGameOver() || gameOverReason || aiThinking) return;
+  if (mode === "ai" && game.turn() === "b") return;
+
+  const piece = game.get(square);
+
+  if (selected && legalTargets.includes(square)) {
+    const moving = game.get(selected);
+    if (moving?.type === "p" && (square[1] === "8" || square[1] === "1")) {
+      openPromotion(selected, square, moving.color);
+      return;
+    }
+    executeMove(selected, square);
+    return;
+  }
+
+  if (piece && piece.color === game.turn()) {
+    selected = square;
+    legalTargets = game.moves({ square, verbose: true }).map(m => m.to);
+  } else {
+    selected = null;
+    legalTargets = [];
+  }
+  render();
+}
+
+function openPromotion(from, to, color) {
+  pendingPromo = { from, to };
+  promoGrid.innerHTML = "";
+  ["q","r","b","n"].forEach(t => {
+    const b = document.createElement("button");
+    b.className = "promo-btn";
+    b.textContent = glyph[color + t];
+    b.onclick = () => {
+      promoModal.classList.add("hidden");
+      executeMove(pendingPromo.from, pendingPromo.to, t);
+      pendingPromo = null;
+    };
+    promoGrid.appendChild(b);
+  });
+  promoModal.classList.remove("hidden");
+}
+
+// Simple Minimax AI with Material + Center control
+function evaluateBoard() {
+  if (game.isCheckmate()) return game.turn() === "w" ? -9999 : 9999;
+  if (game.isDraw()) return 0;
+  let score = 0;
+  const board = game.board();
+  for (let r = 0; r < 8; r++) {
+    for (let f = 0; f < 8; f++) {
+      const p = board[r][f];
+      if (!p) continue;
+      let v = valMap[p.type] * 100;
+      const centerBonus = (3.5 - Math.abs(3.5 - f)) + (3.5 - Math.abs(3.5 - r));
+      v += centerBonus * (p.type === "p" || p.type === "n" ? 4 : 2);
+      score += p.color === "w" ? v : -v;
+    }
+  }
+  return score;
+}
+
+function minimax(depth, alpha, beta, maximizing) {
+  if (depth === 0 || game.isGameOver()) return evaluateBoard();
+  const moves = game.moves();
+  if (maximizing) {
+    let best = -Infinity;
+    for (const m of moves) {
+      game.move(m);
+      const val = minimax(depth - 1, alpha, beta, false);
+      game.undo();
+      if (val > best) best = val;
+      if (best > alpha) alpha = best;
+      if (beta <= alpha) break;
+    }
+    return best;
+  } else {
+    let best = Infinity;
+    for (const m of moves) {
+      game.move(m);
+      const val = minimax(depth - 1, alpha, beta, true);
+      game.undo();
+      if (val < best) best = val;
+      if (best < beta) beta = best;
+      if (beta <= alpha) break;
+    }
+    return best;
+  }
+}
+
+function makeAIMove() {
+  const moves = game.moves({ verbose: true });
+  if (!moves.length) { aiThinking = false; render(); return; }
+
+  let chosen;
+  if (aiDiff === 1) {
+    // Easy: mostly random, occasionally captures
+    const caps = moves.filter(m => m.captured);
+    chosen = (caps.length && Math.random() < 0.45)
+      ? caps[Math.floor(Math.random() * caps.length)]
+      : moves[Math.floor(Math.random() * moves.length)];
+  } else {
+    const depth = aiDiff === 2 ? 1 : 2;
+    let bestVal = Infinity;
+    let bestMoves = [];
+    for (const m of moves) {
+      game.move(m);
+      const val = minimax(depth - 1, -Infinity, Infinity, true);
+      game.undo();
+      if (val < bestVal) { bestVal = val; bestMoves = [m]; }
+      else if (val === bestVal) bestMoves.push(m);
+    }
+    chosen = bestMoves[Math.floor(Math.random() * bestMoves.length)];
+  }
+
+  aiThinking = false;
+  const played = game.move(chosen);
+  lastMove = { from: played.from, to: played.to };
+  playMoveSound(played);
+  render();
+}
+
+// Sidebar Buttons
+document.getElementById("undo").onclick = () => {
+  if (aiThinking) return;
+  if (mode === "ai") { game.undo(); game.undo(); }
+  else game.undo();
+  gameOverReason = null;
+  selected = null; legalTargets = [];
+  const h = game.history({ verbose: true });
+  lastMove = h.length ? { from: h[h.length - 1].from, to: h[h.length - 1].to } : null;
+  render();
+};
+
+document.getElementById("flip").onclick = () => {
+  flipped = !flipped;
+  render();
+};
+
+document.getElementById("toggle3d").onclick = (e) => {
+  view3d = !view3d;
+  steelFrame.classList.toggle("tilt-3d", view3d);
+  e.target.textContent = `3D View: ${view3d ? "ON" : "OFF"}`;
+};
+
+document.getElementById("soundBtn").onclick = (e) => {
+  sfxOn = !sfxOn;
+  e.target.textContent = sfxOn ? "🔊 SFX: ON" : "🔇 SFX: OFF";
+};
+
+document.getElementById("resign").onclick = () => {
+  if (game.isGameOver() || gameOverReason) return;
+  const loser = game.turn() === "w" ? p1Name : p2Name;
+  const winner = game.turn() === "w" ? p2Name : p1Name;
+  gameOverReason = `${loser} resigned — ${winner} wins!`;
+  stopTimer();
+  updateInfo();
+};
+
+// Initial background board render behind setup modal
+render();
+</script>
+</body>
+</html>
