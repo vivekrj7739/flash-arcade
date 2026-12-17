@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#080b16"><title>Neon Drive — Flash Arcade</title><link rel="stylesheet" href="style.css"><style>
 .game-wrap{max-width:1000px;margin:35px auto;padding:0 20px}.game-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.game-head h1{font:700 24px Orbitron;margin:0}.back{color:var(--cyan);font-size:13px}.screen{position:relative;border:1px solid #56e5f255;border-radius:12px;overflow:hidden;background:#050914}.screen canvas{display:block;width:100%;height:min(65vh,560px)}.hud{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;pointer-events:none;font:700 12px Orbitron;text-shadow:0 2px 5px #000}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#050914aa;text-align:center;padding:20px}.overlay-card{max-width:360px}.overlay h2{font:700 28px Orbitron}.overlay p{color:#c3cce0;font-size:13px;line-height:1.6}.overlay button,.touch button{border:0;border-radius:8px;background:var(--cyan);color:#08111b;font-weight:800;padding:13px 20px}.touch{display:flex;justify-content:center;gap:18px;padding:14px}.touch button{width:90px;background:#17243b;color:#e9f7ff;border:1px solid #56e5f277;touch-action:none}.instructions{color:var(--muted);font-size:12px;line-height:1.7}.game-wrap .brand{font-size:13px}
-</style></head><body>
+</style><link rel="stylesheet" href="game-ui.css"></head><body class="arcade-game">
 <header class="topbar"><a class="brand" href="index.html"><span class="brand-flash">FLASH</span><span>ARCADE</span><b>⚡</b></a><a class="back" href="index.html">← All games</a></header>
 <main class="game-wrap"><div class="game-head"><div><p class="eyebrow">3D ARCADE PROTOTYPE</p><h1>NEON DRIVE</h1></div><div id="score" class="section-note">DISTANCE: 0</div></div>
 <div class="screen"><div id="scene"></div><div class="hud"><span>FLASH ARCADE</span><span id="speed">SPEED 0</span></div><div class="overlay" id="overlay"><div class="overlay-card"><p class="eyebrow">READY, DRIVER?</p><h2>NEON DRIVE</h2><p>Steer left and right to avoid the glowing obstacles. Use arrow keys / A-D or the touch controls.</p><button id="start">START ENGINE</button></div></div></div>
@@ -13,19 +13,41 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 const mount=document.getElementById('scene'), overlay=document.getElementById('overlay'), scoreEl=document.getElementById('score'), speedEl=document.getElementById('speed');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x080b18);scene.fog=new THREE.Fog(0x080b18,18,90);
 const camera=new THREE.PerspectiveCamera(65,1,0.1,150);camera.position.set(0,7,12);camera.lookAt(0,0,-8);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;mount.appendChild(renderer.domElement);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.outputColorSpace=THREE.SRGBColorSpace;mount.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0x9ecbff,0x161020,2));
-const keyLight=new THREE.DirectionalLight(0xffffff,2);keyLight.position.set(-5,12,7);scene.add(keyLight);
+const keyLight=new THREE.DirectionalLight(0xffffff,2.6);keyLight.position.set(-5,12,7);keyLight.castShadow=true;keyLight.shadow.mapSize.set(1024,1024);keyLight.shadow.camera.left=-12;keyLight.shadow.camera.right=12;keyLight.shadow.camera.top=12;keyLight.shadow.camera.bottom=-12;scene.add(keyLight);
 const roadMat=new THREE.MeshStandardMaterial({color:0x171c31,roughness:.8});
-const road=new THREE.Mesh(new THREE.PlaneGeometry(13,120),roadMat);road.rotation.x=-Math.PI/2;road.position.z=-42;scene.add(road);
+const road=new THREE.Mesh(new THREE.PlaneGeometry(13,120),roadMat);road.rotation.x=-Math.PI/2;road.position.z=-42;road.receiveShadow=true;scene.add(road);
 const edgeMat=new THREE.MeshStandardMaterial({color:0x48e9f5,emissive:0x087b91,emissiveIntensity:1.5});
 for(const x of [-6.5,6.5]){const edge=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,120),edgeMat);edge.position.set(x,.08,-42);scene.add(edge)}
 const laneMat=new THREE.MeshStandardMaterial({color:0xa77bff,emissive:0x6139c9,emissiveIntensity:1.2});
 const laneMarks=[];for(let z=5;z>-100;z-=8)for(const x of [-2.15,2.15]){const m=new THREE.Mesh(new THREE.BoxGeometry(.07,.035,3),laneMat);m.position.set(x,.04,z);scene.add(m);laneMarks.push(m)}
-const car=new THREE.Group();const body=new THREE.Mesh(new THREE.BoxGeometry(1.45,.55,2.6),new THREE.MeshStandardMaterial({color:0x11cce0,metalness:.65,roughness:.25,emissive:0x064a66,emissiveIntensity:.8}));body.position.y=.65;car.add(body);
-const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.05,.55,1.15),new THREE.MeshStandardMaterial({color:0x172b4c,metalness:.5,roughness:.2}));cabin.position.set(0,1.15,-.15);car.add(cabin);
-const wheelMat=new THREE.MeshStandardMaterial({color:0x090b12,roughness:.9});for(const x of [-.78,.78])for(const z of [-.82,.82]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.18,16),wheelMat);w.rotation.z=Math.PI/2;w.position.set(x,.36,z);car.add(w)}
+const car=new THREE.Group();
+const paint=new THREE.MeshPhysicalMaterial({color:0x18bfcf,metalness:.72,roughness:.18,clearcoat:1,clearcoatRoughness:.08,emissive:0x064a66,emissiveIntensity:.65});
+const carbon=new THREE.MeshStandardMaterial({color:0x090e18,metalness:.55,roughness:.32});
+const glass=new THREE.MeshPhysicalMaterial({color:0x17344d,metalness:.15,roughness:.08,transmission:.12,transparent:true,opacity:.92,clearcoat:.8});
+const body=new THREE.Mesh(new THREE.BoxGeometry(1.72,.42,2.9),paint);body.position.y=.68;body.scale.set(1,.78,1);body.castShadow=true;body.receiveShadow=true;car.add(body);
+const nose=new THREE.Mesh(new THREE.BoxGeometry(1.48,.25,1.15),paint);nose.position.set(0,.72,1.05);nose.rotation.x=-.08;nose.castShadow=true;car.add(nose);
+const hood=new THREE.Mesh(new THREE.BoxGeometry(1.36,.09,.9),paint);hood.position.set(0,.98,.72);hood.rotation.x=-.10;hood.castShadow=true;car.add(hood);
+const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.08,.58,1.25),glass);cabin.position.set(0,1.18,-.22);cabin.castShadow=true;car.add(cabin);
+const roof=new THREE.Mesh(new THREE.BoxGeometry(.98,.08,.72),carbon);roof.position.set(0,1.49,-.34);roof.castShadow=true;car.add(roof);
+const splitter=new THREE.Mesh(new THREE.BoxGeometry(1.82,.08,.32),carbon);splitter.position.set(0,.38,1.52);splitter.castShadow=true;car.add(splitter);
+const rearDiffuser=new THREE.Mesh(new THREE.BoxGeometry(1.65,.12,.34),carbon);rearDiffuser.position.set(0,.39,-1.48);rearDiffuser.castShadow=true;car.add(rearDiffuser);
+const spoilerWing=new THREE.Mesh(new THREE.BoxGeometry(1.62,.09,.32),carbon);spoilerWing.position.set(0,1.25,-1.24);spoilerWing.castShadow=true;car.add(spoilerWing);
+for(const x of [-.65,.65]){const spoilerStand=new THREE.Mesh(new THREE.BoxGeometry(.08,.42,.08),carbon);spoilerStand.position.set(x,1.05,-1.18);car.add(spoilerStand)}
+const sideSkirtMat=new THREE.MeshStandardMaterial({color:0x0c8e9c,metalness:.8,roughness:.25,emissive:0x08737d,emissiveIntensity:.35});
+for(const x of [-.88,.88]){const skirt=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,2.55),sideSkirtMat);skirt.position.set(x,.48,0);skirt.castShadow=true;car.add(skirt)}
+const wheelMat=new THREE.MeshStandardMaterial({color:0x06070b,roughness:.38,metalness:.15});
+const rimMat=new THREE.MeshStandardMaterial({color:0xa7bdcb,metalness:.95,roughness:.16});
+const brakeMat=new THREE.MeshStandardMaterial({color:0x35d9eb,emissive:0x087a96,emissiveIntensity:1.2});
+const wheels=[];
+for(const x of [-.91,.91])for(const z of [-.94,.94]){const wheel=new THREE.Group();const tire=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.24,32),wheelMat);tire.rotation.z=Math.PI/2;tire.castShadow=true;wheel.add(tire);const rim=new THREE.Mesh(new THREE.CylinderGeometry(.23,.23,.25,12),rimMat);rim.rotation.z=Math.PI/2;wheel.add(rim);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.26,16),brakeMat);hub.rotation.z=Math.PI/2;wheel.add(hub);wheel.position.set(x,.39,z);car.add(wheel);wheels.push(wheel)}
+const headlightMat=new THREE.MeshStandardMaterial({color:0xd9fbff,emissive:0x72efff,emissiveIntensity:5});
+const taillightMat=new THREE.MeshStandardMaterial({color:0xff315f,emissive:0xff174e,emissiveIntensity:4});
+for(const x of [-.58,.58]){const headlight=new THREE.Mesh(new THREE.BoxGeometry(.38,.10,.05),headlightMat);headlight.position.set(x,.72,1.51);car.add(headlight);const taillight=new THREE.Mesh(new THREE.BoxGeometry(.42,.11,.05),taillightMat);taillight.position.set(x,.74,-1.48);car.add(taillight)}
+const underglow=new THREE.Mesh(new THREE.CircleGeometry(1.45,32),new THREE.MeshBasicMaterial({color:0x35dff1,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false}));underglow.rotation.x=-Math.PI/2;underglow.position.y=.12;car.add(underglow);
 car.position.set(0,0,5);scene.add(car);
+const underlight=new THREE.PointLight(0x35dff1,2.5,7,2);underlight.position.set(0,.18,5);scene.add(underlight);
 const obstacles=[];const obstacleMat=new THREE.MeshStandardMaterial({color:0xff4f9a,emissive:0x9b174f,emissiveIntensity:1.4});
 function spawnObstacle(z=-65){const o=new THREE.Mesh(new THREE.BoxGeometry(1.45,1.1,1.5),obstacleMat);o.position.set((Math.floor(Math.random()*3)-1)*2.15,.65,z);scene.add(o);obstacles.push(o)}
 for(let i=0;i<6;i++)spawnObstacle(-35-i*15);
@@ -36,7 +58,7 @@ function hold(id,dir){const el=document.getElementById(id);el.addEventListener('
 function start(){score=0;running=true;overlay.style.display='none';car.position.x=0;obstacles.forEach((o,i)=>{o.position.z=-35-i*15;o.position.x=(Math.floor(Math.random()*3)-1)*2.15})}
 document.getElementById('start').onclick=start;
 function end(){running=false;overlay.style.display='grid';overlay.querySelector('p.eyebrow').textContent='RUN OVER';overlay.querySelector('h2').textContent='CRASH!';overlay.querySelector('p:not(.eyebrow)').textContent='Distance: '+Math.floor(score)+' m. Try again and beat your record.';overlay.querySelector('button').textContent='PLAY AGAIN'}
-function animate(t){requestAnimationFrame(animate);const dt=Math.min((t-last)/1000||0,.04);last=t;if(running){const direction=(keys.arrowleft||keys.a?-1:0)+(keys.arrowright||keys.d?1:0)||steer;car.position.x=THREE.MathUtils.clamp(car.position.x+direction*8*dt,-4.3,4.3);car.rotation.z=THREE.MathUtils.lerp(car.rotation.z,-direction*.12,.12);score+=dt*22;velocity=100+Math.min(score,100);spawnTimer+=dt;
+function animate(t){requestAnimationFrame(animate);const dt=Math.min((t-last)/1000||0,.04);last=t;if(running){const direction=(keys.arrowleft||keys.a?-1:0)+(keys.arrowright||keys.d?1:0)||steer;car.position.x=THREE.MathUtils.clamp(car.position.x+direction*8*dt,-4.3,4.3);car.rotation.z=THREE.MathUtils.lerp(car.rotation.z,-direction*.12,.12);car.rotation.y=THREE.MathUtils.lerp(car.rotation.y,-direction*.055,.10);wheels.forEach(wheel=>wheel.rotation.x-=velocity*.012*dt);underlight.position.x=car.position.x;underlight.position.z=car.position.z;score+=dt*22;velocity=100+Math.min(score,100);spawnTimer+=dt;
 laneMarks.forEach(m=>{m.position.z+=velocity*.12*dt;if(m.position.z>8)m.position.z-=104});
 obstacles.forEach(o=>{o.position.z+=velocity*.12*dt;if(o.position.z>9){o.position.z=-85-Math.random()*20;o.position.x=(Math.floor(Math.random()*3)-1)*2.15}if(Math.abs(o.position.z-car.position.z)<1.45&&Math.abs(o.position.x-car.position.x)<1.25)end()});
 scoreEl.textContent='DISTANCE: '+Math.floor(score);speedEl.textContent='SPEED '+Math.floor(velocity)+' KM/H';
