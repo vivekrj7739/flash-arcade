@@ -5,6 +5,9 @@
 - `style.css` — site styling
 - `neon-drive.html` — playable 3D driving prototype (Three.js)
 - `chess.html` — playable local two-player chess game
+- `snake.html` — arcade Snake
+- `2048.html` — tile-merging puzzle
+- `memory.html` — matching-pairs memory game
 
 ## Run locally
 Because the 3D game uses JavaScript modules, run this folder through a local web server (not by opening the HTML file directly).
