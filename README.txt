@@ -8,6 +8,7 @@
 - `snake.html` — arcade Snake
 - `2048.html` — tile-merging puzzle
 - `memory.html` — matching-pairs memory game
+- `login.html` — front-end login and registration demo
 
 ## Run locally
 Because the 3D game uses JavaScript modules, run this folder through a local web server (not by opening the HTML file directly).

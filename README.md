@@ -1,9 +1,58 @@
-# flash-arcade
-A website play free game and without download
+# Flash Arcade
+
+Flash Arcade is a responsive collection of free, download-free browser games built with HTML, CSS, and JavaScript.
+
+## Play
+
+Run the site locally from the repository root:
+
+```bash
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000`.
+
+An internet connection is required only for Google Fonts and the Three.js CDN used by Neon Drive.
 
 ## Games
-- `neon-drive.html` - playable 3D racing prototype
-- `chess.html` - playable local two-player chess
+
+| Game | File | Controls |
+| --- | --- | --- |
+| Neon Drive | `neon-drive.html` | Arrow keys, A/D, or touch buttons |
+| Royal Chess | `chess.html` | Mouse or touch piece movement |
+| Neon Snake | `snake.html` | Arrow keys, WASD, or touch buttons |
+| Neon 2048 | `2048.html` | Arrow keys or swipe |
+| Memory Matrix | `memory.html` | Mouse or touch |
+
+Each game is self-contained and runs directly in the browser. Best scores for 2048 and Snake are saved in `localStorage`.
+
+## Login demo
+
+`login.html` provides a front-end sign-in and account creation demonstration. It stores demo account details and the current session in browser `localStorage`.
+
+This is a static-site prototype, not production authentication. Never use real passwords or sensitive personal information with this demo.
+
+## Project structure
+
+- `index.html` - homepage and game catalog
+- `style.css` - shared desktop and mobile styles
+- `login.html` - static login and registration demo
+- `neon-drive.html` - 3D driving game
+- `chess.html` - local two-player chess
 - `snake.html` - arcade Snake
 - `2048.html` - tile-merging puzzle
-- `memory.html` - matching-pairs memory game
+- `memory.html` - matching-pairs card game
+
+## Deploy to GitHub Pages
+
+1. Push the repository to the `main` branch.
+2. Open **Settings → Pages**.
+3. Set **Source** to **Deploy from a branch**.
+4. Select `main` and `/ (root)`.
+5. Open the URL shown by GitHub Pages.
+
+## Notes
+
+- The login flow is intentionally local and educational.
+- For production use, replace it with server-side authentication and secure password hashing.
+- Add a Privacy Policy and Terms page before collecting real user data or enabling advertising.

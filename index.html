@@ -11,8 +11,8 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#"><span class="brand-flash">FLASH</span><span>ARCADE</span><b>⚡</b></a>
-    <nav><a href="#games">Games</a><a href="#about">About</a></nav>
-    <a class="top-cta" href="#games">Play now</a>
+    <nav><a href="#games">Games</a><a href="#about">About</a><a href="login.html">Login</a></nav>
+    <a class="top-cta" id="topCta" href="#games">Play now</a>
   </header>
 
   <main>
@@ -60,5 +60,12 @@
     <section class="about" id="about"><div><p class="eyebrow">THE ARCADE IS YOURS</p><h2>Small games.<br><span>Big energy.</span></h2></div><p>Flash Arcade is an independent browser-gaming project. We’re building fun experiences that work on phones and computers. Start with our 3D driving prototype and stay tuned for more.</p></section>
   </main>
   <footer><a class="brand" href="#"><span class="brand-flash">FLASH</span><span>ARCADE</span><b>⚡</b></a><p>© 2026 Flash Arcade. Built for fun.</p></footer>
+  <script>
+    const topCta=document.getElementById('topCta');
+    try {
+      const session=JSON.parse(localStorage.getItem('flashArcadeSession')||'null');
+      if(session?.name) topCta.textContent=session.name;
+    } catch {}
+  </script>
 </body>
 </html>
