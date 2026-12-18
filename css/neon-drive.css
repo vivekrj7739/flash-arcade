@@ -1,1 +1,282 @@
-.game-wrap{max-width:1000px;margin:35px auto;padding:0 20px}.game-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.game-head h1{font:700 24px Orbitron;margin:0}.back{color:var(--cyan);font-size:13px}.screen{position:relative;border:1px solid #56e5f255;border-radius:12px;overflow:hidden;background:#050914}.screen canvas{display:block;width:100%;height:min(65vh,560px)}.hud{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;pointer-events:none;font:700 12px Orbitron;text-shadow:0 2px 5px #000}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#050914aa;text-align:center;padding:20px}.overlay-card{max-width:360px}.overlay h2{font:700 28px Orbitron}.overlay p{color:#c3cce0;font-size:13px;line-height:1.6}.overlay button,.touch button{border:0;border-radius:8px;background:var(--cyan);color:#08111b;font-weight:800;padding:13px 20px}.touch{display:flex;justify-content:center;gap:18px;padding:14px}.touch button{width:90px;background:#17243b;color:#e9f7ff;border:1px solid #56e5f277;touch-action:none}.instructions{color:var(--muted);font-size:12px;line-height:1.7}.game-wrap .brand{font-size:13px}
+.game-wrap {
+  max-width: 1120px;
+  margin: 28px auto;
+  padding: 0 18px;
+}
+
+.game-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.game-head h1 {
+  font:
+    800 25px Orbitron,
+    sans-serif;
+  letter-spacing: 1px;
+  margin: 0;
+  color: #f4edff;
+}
+
+.version-tag {
+  font: 700 10px sans-serif;
+  color: #d8b7ff;
+  background: #6d35c7;
+  border: 1px solid #b77aff66;
+  border-radius: 20px;
+  padding: 4px 8px;
+  vertical-align: middle;
+}
+
+.head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-note {
+  font-size: 12px;
+  color: #d7c8ff;
+}
+
+.utility-btn {
+  border: 1px solid #a46aff66;
+  background: #211634;
+  color: #eadbff;
+  border-radius: 9px;
+  padding: 10px 13px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.screen {
+  position: relative;
+  border: 1px solid #a66bff66;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #080817;
+  box-shadow:
+    0 18px 55px #0008,
+    0 0 35px #7d32ff18;
+}
+
+.screen canvas {
+  display: block;
+  width: 100%;
+  height: min(66vh, 620px);
+}
+
+.hud {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  font:
+    800 12px Orbitron,
+    sans-serif;
+  color: #fff;
+  text-shadow: 0 2px 7px #000;
+}
+
+.hud small {
+  font: 700 9px sans-serif;
+  color: #d6c1ff;
+}
+
+.hud-brand {
+  letter-spacing: 1px;
+}
+
+.game-status {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  font:
+    700 10px Orbitron,
+    sans-serif;
+  letter-spacing: 1px;
+  color: #e4d4ff;
+  text-shadow: 0 2px 6px #000;
+  pointer-events: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(90deg, #090817e8, #0908177d 65%, #09081755);
+  text-align: left;
+  padding: 22px;
+}
+
+.overlay-card {
+  max-width: 430px;
+  margin-right: auto;
+}
+
+.overlay h2 {
+  font:
+    800 clamp(28px, 5vw, 48px) Orbitron,
+    sans-serif;
+  line-height: 1.05;
+  margin: 8px 0 14px;
+  color: #fff;
+}
+
+.overlay p {
+  color: #d5cde6;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.overlay .eyebrow {
+  color: #c28aff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.overlay button {
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(100deg, #c34dff, #6549ff);
+  color: white;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  padding: 14px 22px;
+  cursor: pointer;
+  box-shadow: 0 8px 28px #8c39ff55;
+}
+
+.overlay button span {
+  margin-left: 12px;
+}
+
+.fine-print {
+  font-size: 10px !important;
+  color: #988cae !important;
+  margin-top: 15px;
+}
+
+.control-deck {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 2px;
+}
+
+.touch,
+.drive-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.touch button,
+.drive-controls button {
+  min-width: 64px;
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1px solid #a76bff66;
+  background: #1a1530;
+  color: #f5eaff;
+  font-weight: 900;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.drive-controls button {
+  padding: 0 17px;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.drive-controls #gas {
+  background: linear-gradient(110deg, #a63dff, #6549ff);
+  border: 0;
+}
+
+.instructions {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.game-wrap .brand {
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .game-wrap {
+    margin: 18px auto;
+    padding: 0 10px;
+  }
+
+  .game-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .head-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .screen {
+    border-radius: 12px;
+  }
+
+  .screen canvas {
+    height: 58vh;
+    min-height: 340px;
+  }
+
+  .overlay {
+    background: #090817aa;
+  }
+
+  .overlay-card {
+    margin: auto;
+  }
+
+  .overlay h2 {
+    font-size: 30px;
+  }
+
+  .control-deck {
+    gap: 8px;
+  }
+
+  .touch,
+  .drive-controls {
+    gap: 7px;
+  }
+
+  .touch button {
+    min-width: 54px;
+  }
+
+  .drive-controls button {
+    padding: 0 12px;
+  }
+
+  .hud {
+    font-size: 9px;
+    left: 10px;
+    right: 10px;
+  }
+
+  .hud small {
+    font-size: 8px;
+  }
+}

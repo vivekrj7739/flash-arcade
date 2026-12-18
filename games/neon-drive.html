@@ -1,10 +1,83 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#080b16"><title>Neon Drive — Flash Arcade</title><link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/game-ui.css">  <link rel="stylesheet" href="../css/neon-drive.css">
-</head><body class="arcade-game">
-<div id="arcade-shell"></div>
-<main class="game-wrap"><div class="game-head"><div><p class="eyebrow">3D ARCADE PROTOTYPE</p><h1>NEON DRIVE</h1></div><div id="score" class="section-note">DISTANCE: 0</div></div>
-<div class="screen"><div id="scene"></div><div class="hud"><span>FLASH ARCADE</span><span id="speed">SPEED 0</span></div><div class="overlay" id="overlay"><div class="overlay-card"><p class="eyebrow">READY, DRIVER?</p><h2>NEON DRIVE</h2><p>Steer left and right to avoid the glowing obstacles. Use arrow keys / A-D or the touch controls.</p><button id="start">START ENGINE</button></div></div></div>
-<div class="touch"><button id="left">◀ LEFT</button><button id="right">RIGHT ▶</button></div>
-<p class="instructions">Controls: ← / → or A / D on keyboard. On mobile, hold the left and right buttons. This is an early playable 3D prototype; more levels, sound and vehicle models can be added later.</p>
-</main>
-<script src="../js/arcade-core.js"></script><script type="module" src="../js/neon-drive.js"></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"
+    />
+    <meta name="theme-color" content="#090817" />
+    <meta
+      name="description"
+      content="Drive a neon supercar through a futuristic city in Neon Drive, a 3D arcade racing game on Flash Arcade."
+    />
+    <title>Neon Drive 3D — Flash Arcade</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/game-ui.css" />
+    <link rel="stylesheet" href="../css/neon-drive.css" />
+  </head>
+  <body class="arcade-game">
+    <div id="arcade-shell"></div>
+
+    <main class="game-wrap">
+      <div class="game-head">
+        <div>
+          <p class="eyebrow">3D CITY RACING</p>
+          <h1>NEON DRIVE <span class="version-tag">3D</span></h1>
+        </div>
+        <div class="head-actions">
+          <div id="score" class="section-note">DISTANCE: 0 M</div>
+          <button id="cameraToggle" class="utility-btn" type="button">
+            COCKPIT VIEW
+          </button>
+        </div>
+      </div>
+
+      <div class="screen">
+        <div id="scene" aria-label="3D driving game scene"></div>
+        <div class="hud">
+          <span class="hud-brand">FLASH ARCADE <small>• CITY RUN</small></span>
+          <span id="speed">0 <small>KM/H</small></span>
+          <span id="best">BEST 0 M</span>
+        </div>
+        <div class="game-status" id="status">READY TO DRIVE</div>
+        <div class="overlay" id="overlay">
+          <div class="overlay-card">
+            <p class="eyebrow">FUTURE CITY • NIGHT RACE</p>
+            <h2>OWN THE ROAD.</h2>
+            <p>
+              Drive through the city, dodge traffic and beat your distance
+              record. Build speed with W / ↑ and brake with S / ↓.
+            </p>
+            <button id="start" type="button">
+              START ENGINE <span>↗</span>
+            </button>
+            <p class="fine-print">
+              A 3D arcade driving experience • No download required
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-deck">
+        <div class="touch steering">
+          <button id="left" type="button" aria-label="Steer left">◀</button>
+          <button id="right" type="button" aria-label="Steer right">▶</button>
+        </div>
+        <div class="drive-controls">
+          <button id="brake" type="button">BRAKE</button>
+          <button id="gas" type="button">ACCELERATE</button>
+        </div>
+      </div>
+
+      <p class="instructions">
+        Keyboard: A / D or ← / → to steer, W / ↑ to accelerate, S / ↓ to brake.
+        Mobile: hold the on-screen controls. Switch between chase and cockpit
+        cameras at any time.
+      </p>
+    </main>
+
+    <script src="../js/arcade-core.js"></script>
+    <script type="module" src="../js/neon-drive.js"></script>
+  </body>
+</html>
