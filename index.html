@@ -3,56 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b16">
-  <title>Flash Arcade — Play Beyond Limits</title>
-  <meta name="description" content="Play free browser games at Flash Arcade. Racing, arcade and 3D games.">
+  <meta name="theme-color" content="#0b0918">
+  <title>Flash Arcade — Game Hub</title>
+  <meta name="description" content="Explore free browser games at Flash Arcade. Play racing, chess, puzzles, memory and arcade challenges on phone or desktop.">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Flash Arcade — Game Hub">
+  <meta property="og:description" content="Your gaming hub: discover free browser games and track your personal bests.">
+  <meta property="og:url" content="https://vivekrj7739.github.io/flash-arcade/">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/lobby.css">
+  <link rel="stylesheet" href="css/dashboard-theme.css">
 </head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="#"><span class="brand-flash">FLASH</span><span>ARCADE</span><b>⚡</b></a>
-    <nav><a href="#games">Games</a><a href="#about">About</a><a href="login.html">Login</a></nav>
-    <a class="top-cta" id="topCta" href="login.html">Guest Player</a>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">YOUR NEXT LEVEL STARTS HERE</p>
-        <h1>PLAY <span>BEYOND</span><br>LIMITS.</h1>
-        <p class="hero-text">Jump into fast, fun browser games. No downloads, just play.</p>
-        <a class="primary-btn" href="#games">Explore games <span>↗</span></a>
-        <div class="hero-stats"><div><strong>3D</strong><small>immersive play</small></div><div><strong>FREE</strong><small>to get started</small></div><div><strong>WEB</strong><small>phone & desktop</small></div></div>
-      </div>
-      <div class="hero-art" aria-label="Neon arcade illustration">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="hero-cube">⚡</div><div class="hero-chip">FLASH<br><b>ARCADE</b></div>
-        <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
-      </div>
-    </section>
-
-    <section class="games-section" id="games">
-      <div class="section-heading"><div><p class="eyebrow">PICK YOUR PLAY</p><h2>Featured <span>Games</span></h2></div><span class="section-note">25 games ready to play</span></div>
-      <div class="lobby-controls">
-        <label class="lobby-search"><span aria-hidden="true">⌕</span><span class="visually-hidden">Search games</span><input id="gameSearch" type="search" placeholder="Search games..." autocomplete="off"></label>
-        <div class="filter-chips" role="group" aria-label="Filter games by category">
-          <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">All games</button>
-          <button type="button" class="filter-chip" data-filter="puzzle" aria-pressed="false">Puzzle</button>
-          <button type="button" class="filter-chip" data-filter="classic" aria-pressed="false">Classic</button>
-          <button type="button" class="filter-chip" data-filter="action" aria-pressed="false">Action</button>
-        </div>
-        <button type="button" class="random-game-btn" id="randomGame">⚄ Random game</button>
-      </div>
-      <section class="player-dashboard" aria-label="Player dashboard">
-        <div class="player-summary">
-          <span class="player-avatar" id="playerAvatar" aria-hidden="true">⚡</span>
-          <div><p class="eyebrow">PLAYER PROFILE</p><h3 id="playerName">Guest Player</h3><a href="login.html">Switch profile ↗</a></div>
-        </div>
-        <div class="dashboard-column"><h3>Recently played</h3><div class="activity-list" id="recentGames"><p class="dashboard-empty">No games played yet.</p></div></div>
-        <div class="dashboard-column"><h3>Personal bests</h3><div class="activity-list" id="highScores"><p class="dashboard-empty">Play a game to set a best score.</p></div></div>
+<body class="hub-page">
+  <a class="skip-link" href="#main-content">Skip to games</a>
+  <aside class="sidebar" aria-label="Dashboard sidebar">
+    <a class="sidebar-brand" href="index.html"><span class="brand-mark">⌁</span><span><b>FLASH</b><strong>ARCADE</strong><small>GAME HUB</small></span></a>
+    <p class="side-label">MENU</p>
+    <nav class="side-nav" aria-label="Dashboard navigation">
+      <a class="side-link active" href="#dashboard"><span>▦</span>Dashboard</a>
+      <a class="side-link" href="#games"><span>♧</span>Game Library</a>
+      <a class="side-link" href="#player-dashboard"><span>⌁</span>Player Stats</a>
+      <a class="side-link" href="login.html"><span>♙</span>Player Profile</a>
+      <a class="side-link" href="about.html"><span>ⓘ</span>About Flash Arcade</a>
+    </nav>
+    <div class="sidebar-bottom"><div class="sidebar-promo"><span class="promo-icon">✦</span><b>Ready for a new challenge?</b><p>Pick a game and beat your personal best.</p><a href="#games">Explore games ↗</a></div><small>FLASH ARCADE · v2.0</small></div>
+  </aside>
+  <div class="hub-main">
+    <header class="hub-topbar">
+      <div class="topbar-welcome"><span class="live-dot"></span><span>YOUR ARCADE</span><small>All systems ready</small></div>
+      <label class="hub-search"><span>⌕</span><span class="visually-hidden">Search games</span><input id="gameSearch" type="search" placeholder="Search your favourite games..." autocomplete="off"></label>
+      <a class="profile-pill" id="topCta" href="login.html"><span class="profile-mini">⚡</span><span>Guest Player</span><b>↗</b></a>
+    </header>
+    <main id="main-content" class="hub-content">
+      <section class="status-strip" id="dashboard" aria-label="Arcade overview">
+        <div><span class="status-label">PLATFORM</span><b><i class="live-dot"></i> Browser Arcade</b></div>
+        <div><span class="status-label">GAME COLLECTION</span><b>25 <small>games</small></b></div>
+        <div><span class="status-label">PLAY MODE</span><b> <small>Phone + Desktop</small></b></div>
+        <div><span class="status-label">ACCESS</span><b class="status-free">Free to play</b></div>
       </section>
-      <div class="game-grid">
+      <section class="feature-banner">
+        <div class="feature-backdrop"><span class="feature-orbit orbit-a"></span><span class="feature-orbit orbit-b"></span><span class="feature-glyph">⚡</span><span class="feature-gridline"></span></div>
+        <div class="feature-copy"><p class="eyebrow">WELCOME TO YOUR GAME HUB</p><h1>LEVEL UP<br><span>YOUR PLAY.</span></h1><p>One hub. 25 ways to play. Choose your next challenge and make every session count.</p><div class="feature-actions"><a class="feature-button" href="#games">Explore game library <span>↗</span></a><a class="feature-secondary" href="login.html">Set up player profile</a></div></div>
+        <div class="feature-side-note"><span>FLASH</span><b>ARCADE</b><small>PLAY BEYOND LIMITS</small></div>
+        <div class="banner-index">01 <span>/</span> 25</div>
+      </section>
+      <section class="quick-metrics" aria-label="Game hub highlights">
+        <article><span class="metric-icon purple">♜</span><div><small>FEATURED GAME</small><b>Neon Drive</b><span>3D driving challenge</span></div><a href="games/neon-drive.html" aria-label="Play Neon Drive">↗</a></article>
+        <article><span class="metric-icon blue">♞</span><div><small>STRATEGY PICK</small><b>Royal Chess</b><span>Classic board game</span></div><a href="games/chess.html" aria-label="Play Royal Chess">↗</a></article>
+        <article><span class="metric-icon pink">◈</span><div><small>QUICK PLAY</small><b>Mini Arcade</b><span>20 bite-size challenges</span></div><a href="games/mini-games.html" aria-label="Open mini arcade">↗</a></article>
+      </section>
+      <section class="games-section hub-games" id="games">
+        <div class="section-heading"><div><p class="eyebrow">DISCOVER YOUR NEXT CHALLENGE</p><h2>Game <span>Library</span></h2></div><span class="section-note">25 games ready to play</span></div>
+        <div class="lobby-controls hub-controls">
+          <div class="filter-chips" role="group" aria-label="Filter games by category">
+            <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">All games</button>
+            <button type="button" class="filter-chip" data-filter="puzzle" aria-pressed="false">Puzzle</button>
+            <button type="button" class="filter-chip" data-filter="classic" aria-pressed="false">Classic</button>
+            <button type="button" class="filter-chip" data-filter="action" aria-pressed="false">Action</button>
+          </div>
+          <button type="button" class="random-game-btn" id="randomGame">⚄ Surprise me</button>
+        </div>
+        <div class="game-grid">
         <article class="game-card featured">
           <div class="game-art racing-art"><span class="art-tag">3D GAME</span><div class="road"></div><div class="car-shape">🏎️</div></div>
           <div class="game-info"><div><h3>Neon Drive</h3><p>A mini 3D driving challenge.</p></div><a class="play-btn" href="games/neon-drive.html" aria-label="Play Neon Drive">PLAY ↗</a></div>
@@ -94,11 +106,23 @@
         <article class="game-card"><div class="game-art mini-art blue"><span class="mini-symbol">A?</span><span class="art-tag">QUIZ</span></div><div class="game-info"><div><h3>True or False</h3><p>Judge five fast statements.</p></div><a class="play-btn" href="games/mini-games.html?game=truefalse" aria-label="Play True or False">PLAY ↗</a></div></article>
         <article class="game-card"><div class="game-art mini-art green"><span class="mini-symbol">00</span><span class="art-tag">TIME</span></div><div class="game-info"><div><h3>Ten Seconds</h3><p>Stop the timer at exactly 10.</p></div><a class="play-btn" href="games/mini-games.html?game=tenseconds" aria-label="Play Ten Seconds">PLAY ↗</a></div></article>
       </div>
-    </section>
-
-    <section class="about" id="about"><div><p class="eyebrow">THE ARCADE IS YOURS</p><h2>Small games.<br><span>Big energy.</span></h2></div>    <p>Flash Arcade brings 25 quick games together in one place. Pick a puzzle, classic, or action challenge and jump in on your phone or computer.</p></section>
-  </main>
-  <footer><a class="brand" href="#"><span class="brand-flash">FLASH</span><span>ARCADE</span><b>⚡</b></a><p>© 2026 Flash Arcade. Built for fun.</p></footer>
+      </section>
+      <section class="player-area" id="player-dashboard">
+        <div class="section-heading"><div><p class="eyebrow">YOUR PERSONAL ARCADE</p><h2>Player <span>Overview</span></h2></div><a class="overview-link" href="login.html">Manage profile ↗</a></div>
+        <section class="player-dashboard" aria-label="Player dashboard">
+        <div class="player-summary">
+          <span class="player-avatar" id="playerAvatar" aria-hidden="true">⚡</span>
+          <div><p class="eyebrow">PLAYER PROFILE</p><h3 id="playerName">Guest Player</h3><a href="login.html">Switch profile ↗</a></div>
+        </div>
+        <div class="dashboard-column"><h3>Recently played</h3><div class="activity-list" id="recentGames"><p class="dashboard-empty">No games played yet.</p></div></div>
+        <div class="dashboard-column"><h3>Personal bests</h3><div class="activity-list" id="highScores"><p class="dashboard-empty">Play a game to set a best score.</p></div></div>
+      </section>
+      </section>
+      <section class="about" id="about"><div><p class="eyebrow">THE ARCADE IS YOURS</p><h2>Small games.<br><span>Big energy.</span></h2></div>    <p>Flash Arcade brings 25 quick games together in one place. Pick a puzzle, classic, or action challenge and jump in on your phone or computer.</p></section>
+    </main>
+    <footer class="hub-footer"><a class="brand" href="index.html"><span class="brand-flash">FLASH</span><span>ARCADE</span><b>⚡</b></a><div class="footer-links"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div><p>© <span id="copyrightYear">2026</span> Flash Arcade. Built for fun.</p></footer>
+  </div>
+  <script>document.getElementById("copyrightYear").textContent=new Date().getFullYear();</script>
   <script src="js/arcade-core.js"></script>
   <script src="js/lobby.js" defer></script>
 </body>

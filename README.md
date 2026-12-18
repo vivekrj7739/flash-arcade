@@ -72,3 +72,23 @@ Flash Arcade can be hosted on any static host, including GitHub Pages:
 4. Open the published Pages URL.
 
 The site has no server-side code, build pipeline, or package dependencies.
+
+## Upgrade log — Stage 1
+
+- Added About, Contact, Privacy and Terms starter pages. The Contact page intentionally contains an owner placeholder; replace it with a public address you monitor before publishing.
+- Added social-sharing metadata, a skip link, visible keyboard focus styles and footer navigation.
+- Improved the game-card layout on smaller screens.
+- Fixed the Ten Seconds mini-game so the live timer visibly updates while it is running.
+- Privacy and Terms pages are starter templates, not legal advice. Review them against the services and data practices actually used by the published site. Update them if ads, analytics, accounts, forms or other third-party services are introduced.
+
+### Deploying an update
+
+Upload the contents of this project folder to the root of the existing `flash-arcade` GitHub repository (do not upload the `.git` folder from any local copy), keep the existing `games/`, `css/` and `js/` folders, then commit the changes to `main`. GitHub Pages will publish the update after its deployment finishes.
+
+
+## Dashboard redesign
+
+- Refreshed the home page into a responsive Game Hub dashboard inspired by the user-provided visual reference.
+- Added a left navigation rail, top search/profile bar, overview strip, featured banner, quick-play links, game library filters, and player overview.
+- Kept the existing game URLs, player profile storage, score history, and original game pages.
+- The status labels describe the local browser arcade; they do not imply live multiplayer, server telemetry, or online friends.
