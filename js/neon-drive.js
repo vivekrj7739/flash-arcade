@@ -193,7 +193,7 @@ function applySkyTheme(theme) {
     hemiLight.groundColor.setHex(0x2c2838);
     sun.color.setHex(0xffcb8e);
     sun.intensity = 3.2;
-    btnTime.textContent = "Sky: Sunset";
+    btnTime.textContent = "🌅";
   } else {
     scene.background = new THREE.Color(0xcce4f6);
     scene.fog = new THREE.Fog(0xd8e8f5, 130, 380);
@@ -201,7 +201,7 @@ function applySkyTheme(theme) {
     hemiLight.groundColor.setHex(0x3b4252);
     sun.color.setHex(0xfff4e0);
     sun.intensity = 2.95;
-    btnTime.textContent = "Sky: Day";
+    btnTime.textContent = "☀️";
   }
   persistSave();
 }
@@ -1129,17 +1129,6 @@ gltfLoader.load(
     pivot.rotation.y = Math.PI;
     playerBodyGroup.visible = false;
     car.add(pivot);
-    const sL = new THREE.Mesh(
-      new THREE.BoxGeometry(0.28, 0.1, 0.08),
-      playerAmberL,
-    );
-    sL.position.set(-0.82, 0.72, 2.28);
-    const sR = new THREE.Mesh(
-      new THREE.BoxGeometry(0.28, 0.1, 0.08),
-      playerAmberR,
-    );
-    sR.position.set(0.82, 0.72, 2.28);
-    car.add(sL, sR);
     modelNotice.style.display = "block";
     modelNotice.textContent = "Custom car model loaded!";
     setTimeout(() => (modelNotice.style.display = "none"), 2800);

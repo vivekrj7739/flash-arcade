@@ -13,9 +13,6 @@ body {
   overflow: hidden;
   overscroll-behavior: none;
   touch-action: none;
-  background: #141720;
-  font-family: Arial, sans-serif;
-  color: #fff;
 }
 
 #game {
@@ -790,4 +787,90 @@ body {
     top: 54px;
     max-width: 94vw;
   }
+}
+
+@media (max-width: 660px) {
+  .left-controls {
+    left: max(8px, env(safe-area-inset-left));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    gap: 6px;
+  }
+
+  .blinker-row {
+    gap: 5px;
+  }
+
+  .aux-btn {
+    width: 30px;
+    height: 26px;
+    font-size: 11px;
+  }
+
+  #wheelWrap {
+    width: clamp(82px, 24vw, 102px);
+    height: clamp(82px, 24vw, 102px);
+  }
+
+  .right-controls {
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+    gap: 6px;
+    padding-bottom: 14px !important;
+  }
+
+  .shifter {
+    padding: 4px;
+    gap: 4px;
+    border-radius: 10px;
+  }
+
+  .gear-btn {
+    width: 28px;
+    height: 26px;
+    font-size: 11px;
+  }
+
+  .pedal-group {
+    gap: 7px;
+  }
+
+  .brake-pedal {
+    width: clamp(42px, 12vw, 52px);
+    height: clamp(50px, 14vw, 62px);
+  }
+
+  .gas-pedal {
+    width: clamp(38px, 11vw, 46px);
+    height: clamp(82px, 23vw, 102px);
+  }
+}
+
+/* Landscape phone (chhoti screen height) */
+@media (max-height: 450px) and (orientation: landscape) {
+  #wheelWrap {
+    width: 88px;
+    height: 88px;
+  }
+
+  .gas-pedal {
+    height: 86px;
+    width: 44px;
+  }
+
+  .brake-pedal {
+    height: 52px;
+    width: 50px;
+  }
+
+  .left-controls,
+  .right-controls {
+    bottom: 8px;
+  }
+}
+
+/* ArcadeCore ki extra unstyled top bar hide karein */
+body > header,
+.arcade-topbar,
+.game-topbar {
+  display: none !important;
 }
