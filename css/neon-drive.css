@@ -9,8 +9,10 @@ body {
   margin: 0;
   padding: 0;
   width: 100%;
-  height: 100%;
+  height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
   background: #141720;
   font-family: Arial, sans-serif;
   color: #fff;
@@ -19,7 +21,7 @@ body {
 #game {
   position: relative;
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
 }
 
@@ -754,5 +756,38 @@ body {
   }
   #toastLayer {
     top: 148px;
+  }
+}
+
+@media (max-width: 660px) {
+  #wheelWrap {
+    width: 96px;
+    height: 96px;
+  }
+  .left-controls {
+    bottom: 12px;
+    left: 10px;
+  }
+  .right-controls {
+    bottom: 12px;
+    right: 10px;
+    gap: 8px;
+  }
+  .brake-pedal {
+    width: 48px;
+    height: 58px;
+  }
+  .gas-pedal {
+    width: 42px;
+    height: 92px;
+  }
+  .gear-btn {
+    width: 32px;
+    height: 28px;
+    font-size: 12px;
+  }
+  .top-center {
+    top: 54px;
+    max-width: 94vw;
   }
 }
