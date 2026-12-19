@@ -1,81 +1,371 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"
     />
-    <meta name="theme-color" content="#090817" />
-    <meta
-      name="description"
-      content="Drive a neon supercar through a futuristic city in Neon Drive, a 3D arcade racing game on Flash Arcade."
-    />
-    <title>Neon Drive 3D — Flash Arcade</title>
-    <link rel="stylesheet" href="../css/style.css" />
-    <link rel="stylesheet" href="../css/game-ui.css" />
+    <title>Dr. Flash Driving 3D — BMW Edition</title>
     <link rel="stylesheet" href="../css/neon-drive.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
   </head>
-  <body class="arcade-game">
-    <div id="arcade-shell"></div>
+  <body>
+    <div id="game">
+      <canvas id="fxCanvas"></canvas>
 
-    <main class="game-wrap">
-      <div class="game-head">
-        <div>
-          <p class="eyebrow">3D CITY RACING</p>
-          <h1>NEON DRIVE <span class="version-tag">3D</span></h1>
-        </div>
-        <div class="head-actions">
-          <div id="score" class="section-note">DISTANCE: 0 M</div>
-          <button id="cameraToggle" class="utility-btn" type="button">
-            COCKPIT VIEW
-          </button>
+      <!-- Cockpit Cam Overlay -->
+      <div id="cockpitOverlay">
+        <div class="rear-mirror" id="mirrorLabel">REAR VIEW</div>
+        <div class="hood-edge" id="hoodEdge"></div>
+        <div class="dash-brow">
+          <span>GEAR <b id="dashGear">D1</b></span>
+          <span>SPEED <b id="dashSpeed">0</b> KM/H</span>
+          <span>RPM <b id="dashRpm">0.9</b>K</span>
+          <span>FUEL <b id="dashFuel">100%</b></span>
         </div>
       </div>
 
-      <div class="screen">
-        <div id="scene" aria-label="3D driving game scene"></div>
-        <div class="hud">
-          <span class="hud-brand">FLASH ARCADE <small>• CITY RUN</small></span>
-          <span id="speed">0 <small>KM/H</small></span>
-          <span id="best">BEST 0 M</span>
+      <!-- Top Left Controls -->
+      <div class="hud-cluster top-left">
+        <button class="icon-btn" id="btnPause" title="Pause (Esc)">❚❚</button>
+        <button class="icon-btn" id="btnSound" title="Sound On/Off">🔊</button>
+        <button class="icon-btn" id="btnRestart" title="Restart">↻</button>
+        <button class="icon-btn" id="btnCam" title="Camera (C)">📷</button>
+        <button class="icon-btn" id="btnModes" title="Modes">☰</button>
+      </div>
+
+      <!-- Top Center Telemetry -->
+      <div class="top-center">
+        <div class="telemetry">
+          <div class="signal-strip">
+            <span class="sig-led" id="ledL">◀</span>
+            <span class="gear-pill" id="gearHud">D1</span>
+            <span class="kmh" id="speed">000 KM/H</span>
+            <span class="sig-led" id="ledR">▶</span>
+          </div>
+          <div class="mini-meter" title="Fuel">
+            <span>⛽</span>
+            <div class="meter-track">
+              <div class="meter-fill" id="fuelFill"></div>
+            </div>
+          </div>
+          <div class="mini-meter" title="Car Condition">
+            <span>🔧</span>
+            <div class="meter-track">
+              <div class="meter-fill" id="hpFill"></div>
+            </div>
+          </div>
+          <span class="coin-pill" id="coinsHud">🪙 0</span>
         </div>
-        <div class="game-status" id="status">READY TO DRIVE</div>
-        <div class="overlay" id="overlay">
-          <div class="overlay-card">
-            <p class="eyebrow">FUTURE CITY • NIGHT RACE</p>
-            <h2>OWN THE ROAD.</h2>
-            <p>
-              Drive through the city, dodge traffic and beat your distance
-              record. Build speed with W / ↑ and brake with S / ↓.
-            </p>
-            <button id="start" type="button">
-              START ENGINE <span>↗</span>
+        <div class="sub-hud" id="modeHud">BMW M4 · PARKING · STAGE 1/3</div>
+      </div>
+
+      <!-- Top Right -->
+      <div class="hud-cluster top-right">
+        <button class="icon-btn" id="btnTime" title="Day / Sunset">☀️</button>
+        <button class="icon-btn" id="btnInfo" title="Controls">i</button>
+        <a class="icon-btn" href="../index.html" title="Back to Flash Arcade"
+          >⌂</a
+        >
+      </div>
+
+      <!-- Parking Top-Down Radar -->
+      <div id="radarWrap">
+        <small id="radarLabel">PARKING RADAR</small>
+        <canvas id="radarCanvas" width="104" height="140"></canvas>
+        <small id="pdcStatus">PDC CLEAR</small>
+      </div>
+
+      <div id="modelNotice"></div>
+      <div id="toastLayer"></div>
+
+      <!-- Bottom Left: Blinkers + Horn + Interactive Steering Wheel -->
+      <div class="left-controls">
+        <div class="blinker-row">
+          <button class="aux-btn" id="btnSigL" title="Left Signal (Q)">
+            ◀
+          </button>
+          <button class="aux-btn" id="btnHorn" title="BMW Horn (H)">📯</button>
+          <button class="aux-btn" id="btnSigR" title="Right Signal (E)">
+            ▶
+          </button>
+        </div>
+        <div id="wheelWrap" aria-label="Steering Wheel">
+          <svg id="wheelSvg" viewBox="0 0 200 200">
+            <defs>
+              <linearGradient id="rimG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#434b59" />
+                <stop offset="45%" stop-color="#171a21" />
+                <stop offset="100%" stop-color="#353b47" />
+              </linearGradient>
+              <radialGradient id="hubG" cx="50%" cy="40%" r="55%">
+                <stop offset="0%" stop-color="#475569" />
+                <stop offset="100%" stop-color="#111318" />
+              </radialGradient>
+            </defs>
+            <circle
+              cx="100"
+              cy="100"
+              r="82"
+              fill="none"
+              stroke="url(#rimG)"
+              stroke-width="20"
+            />
+            <circle
+              cx="100"
+              cy="100"
+              r="82"
+              fill="none"
+              stroke="rgba(255,255,255,0.14)"
+              stroke-width="2"
+            />
+            <!-- M-style red center marker -->
+            <rect x="95" y="9" width="10" height="18" rx="3" fill="#ef4444" />
+            <path
+              d="M24 94 L176 94 L176 112 L116 116 L112 178 L88 178 L84 116 L24 112 Z"
+              fill="#232833"
+              stroke="#111318"
+              stroke-width="2"
+            />
+            <rect x="34" y="99" width="32" height="6" rx="3" fill="#94a3b8" />
+            <rect x="134" y="99" width="32" height="6" rx="3" fill="#94a3b8" />
+            <circle
+              cx="100"
+              cy="103"
+              r="30"
+              fill="url(#hubG)"
+              stroke="#64748b"
+              stroke-width="2.5"
+            />
+            <!-- BMW Roundel -->
+            <circle
+              cx="100"
+              cy="103"
+              r="15"
+              fill="#111318"
+              stroke="#e2e8f0"
+              stroke-width="1.8"
+            />
+            <path d="M100 103 L100 91 A12 12 0 0 0 88 103 Z" fill="#1d74d6" />
+            <path d="M100 103 L112 103 A12 12 0 0 0 100 91 Z" fill="#f8fafc" />
+            <path d="M100 103 L100 115 A12 12 0 0 0 112 103 Z" fill="#1d74d6" />
+            <path d="M100 103 L88 103 A12 12 0 0 0 100 115 Z" fill="#f8fafc" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Bottom Right: Mini RPM Dial + P/R/D Shifter + Metallic Pedals -->
+      <div class="right-controls">
+        <div class="rpm-dial" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <path
+              d="M 18 76 A 40 40 0 1 1 82 76"
+              fill="none"
+              stroke="rgba(255,255,255,0.16)"
+              stroke-width="6"
+              stroke-linecap="round"
+            />
+            <path
+              d="M 75 26 A 40 40 0 0 1 82 76"
+              fill="none"
+              stroke="#ef4444"
+              stroke-width="6"
+              stroke-linecap="round"
+            />
+            <g id="rpmNeedle" transform="rotate(-128 50 50)">
+              <line
+                x1="50"
+                y1="50"
+                x2="50"
+                y2="18"
+                stroke="#38bdf8"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+            </g>
+            <circle cx="50" cy="50" r="5" fill="#e2e8f0" />
+            <text
+              id="rpmText"
+              x="50"
+              y="76"
+              text-anchor="middle"
+              fill="#fff"
+              font-size="14"
+              font-weight="bold"
+            >
+              0.9
+            </text>
+            <text
+              x="50"
+              y="88"
+              text-anchor="middle"
+              fill="#94a3b8"
+              font-size="7"
+              font-weight="bold"
+            >
+              RPM ×1000
+            </text>
+          </svg>
+        </div>
+        <div class="shifter" aria-label="Gear Shifter">
+          <button type="button" class="gear-btn" data-gear="P" id="gearP">
+            P
+          </button>
+          <button type="button" class="gear-btn" data-gear="R" id="gearR">
+            R
+          </button>
+          <button
+            type="button"
+            class="gear-btn active"
+            data-gear="D"
+            id="gearD"
+          >
+            D
+          </button>
+        </div>
+        <div class="pedal-group">
+          <button
+            type="button"
+            class="pedal-btn brake-pedal"
+            id="btnBrake"
+            aria-label="Brake"
+          ></button>
+          <button
+            type="button"
+            class="pedal-btn gas-pedal"
+            id="btnGas"
+            aria-label="Gas"
+          ></button>
+        </div>
+      </div>
+
+      <!-- Start / Mode Select / BMW Paint & Exhaust Overlay -->
+      <div class="overlay" id="overlay">
+        <div class="panel">
+          <h2>DR. FLASH DRIVING 3D</h2>
+          <div class="stats-row">
+            <span>Wallet: <b id="menuCoins">🪙 0</b></span>
+            <span>Parking: <b id="menuStage">Stage 1/3</b></span>
+            <span>Best: <b id="menuBest">0 M</b></span>
+          </div>
+
+          <div class="custom-row">
+            <div class="swatches" aria-label="BMW Paint">
+              <button
+                type="button"
+                class="swatch active"
+                data-hex="#1d4ed8"
+                data-hood="#1e40af"
+                style="background: #1d4ed8"
+                title="Portimao Blue"
+              ></button>
+              <button
+                type="button"
+                class="swatch"
+                data-hex="#e2e8f0"
+                data-hood="#cbd5e1"
+                style="background: #e2e8f0"
+                title="Alpine White"
+              ></button>
+              <button
+                type="button"
+                class="swatch"
+                data-hex="#111827"
+                data-hood="#0b0f19"
+                style="background: #111827"
+                title="Black Sapphire"
+              ></button>
+              <button
+                type="button"
+                class="swatch"
+                data-hex="#15803d"
+                data-hood="#166534"
+                style="background: #15803d"
+                title="Isle of Man Green"
+              ></button>
+              <button
+                type="button"
+                class="swatch"
+                data-hex="#b91c1c"
+                data-hood="#991b1b"
+                style="background: #b91c1c"
+                title="Toronto Red"
+              ></button>
+            </div>
+            <button type="button" class="exhaust-btn sport" id="btnExhaust">
+              Exhaust: Sport+
             </button>
-            <p class="fine-print">
-              A 3D arcade driving experience • No download required
-            </p>
+          </div>
+
+          <div class="mode-grid" id="modeGrid">
+            <button type="button" class="mode-btn active" data-mode="parking">
+              <b>🅿️ Parking</b>
+              <small>3 bays: Curb, 90° Reverse & Parallel</small>
+            </button>
+            <button type="button" class="mode-btn" data-mode="fuel">
+              <b>⛽ Fuel</b>
+              <small>Reach 1000 M before tank empties</small>
+            </button>
+            <button type="button" class="mode-btn" data-mode="highway">
+              <b>🛣️ Highway</b>
+              <small>Traffic signals, blinkers & coins</small>
+            </button>
+            <button type="button" class="mode-btn" data-mode="speed">
+              <b>⚡ Speed</b>
+              <small>Beat 35s timer to 1000 M Finish</small>
+            </button>
+          </div>
+          <p class="keys">
+            <b>W/↑</b> Gas · <b>S/↓</b> Brake · <b>A/D</b> Steer ·
+            <b>P/R/F</b> Gear · <b>Q/E</b> Blinkers · <b>H</b> Horn ·
+            <b>C</b> Cam · <b>Esc</b> Pause
+          </p>
+          <button class="start-btn" id="btnStart">START DRIVING</button>
+        </div>
+      </div>
+
+      <!-- Mission Result Overlay -->
+      <div class="overlay hidden" id="resultOverlay">
+        <div class="panel">
+          <h2 id="resTitle">MISSION CLEAR!</h2>
+          <p
+            class="keys"
+            id="resSub"
+            style="margin-bottom: 6px; font-size: 13px"
+          ></p>
+          <div class="result-grid">
+            <div class="result-box">
+              <span id="resLabel1">DISTANCE</span>
+              <b id="resVal1">0 M</b>
+            </div>
+            <div class="result-box">
+              <span>TIME</span>
+              <b id="resTime">0.0s</b>
+            </div>
+            <div class="result-box">
+              <span>COINS EARNED</span>
+              <b id="resCoins" style="color: #facc15">+0</b>
+            </div>
+            <div class="result-box">
+              <span>WALLET</span>
+              <b id="resWallet" style="color: #facc15">🪙 0</b>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="sec-btn" id="btnChangeMode">MODES</button>
+            <button class="start-btn" id="btnPlayAgain">NEXT / RETRY</button>
           </div>
         </div>
       </div>
-
-      <div class="control-deck">
-        <div class="touch steering">
-          <button id="left" type="button" aria-label="Steer left">◀</button>
-          <button id="right" type="button" aria-label="Steer right">▶</button>
-        </div>
-        <div class="drive-controls">
-          <button id="brake" type="button">BRAKE</button>
-          <button id="gas" type="button">ACCELERATE</button>
-        </div>
-      </div>
-
-      <p class="instructions">
-        Keyboard: A / D or ← / → to steer, W / ↑ to accelerate, S / ↓ to brake.
-        Mobile: hold the on-screen controls. Switch between chase and cockpit
-        cameras at any time.
-      </p>
-    </main>
+    </div>
 
     <script src="../js/arcade-core.js"></script>
     <script type="module" src="../js/neon-drive.js"></script>

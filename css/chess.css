@@ -1,16 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  --bg-top: #07121e;
-  --bg-mid: #10253a;
-  --bg-bot: #060d16;
+  --bg-top: #2c2830;
+  --bg-mid: #6b587c;
+  --bg-bot: #2c2830;
   --steel-1: #d4dce3;
   --steel-2: #8c9aa6;
   --steel-3: #4b5763;
   --panel: rgba(11, 22, 36, 0.88);
   --border: rgba(130, 175, 210, 0.25);
-  --cyan: #56e5f2;
-  --gold: #f5c85b;
+  --cyan: #F3BF4C;
+  --gold: #F3BF4C;
   --danger: #ff4d6d;
   --text: #eef4fa;
   --muted: #8ea4ba;
@@ -186,7 +186,7 @@ body {
   box-shadow: inset 0 0 0 4px rgba(86, 229, 242, 0.72);
 }
 .square.selected {
-  box-shadow: inset 0 0 0 4px #f5c85b, inset 0 0 18px rgba(245, 200, 91, 0.45);
+  box-shadow: inset 0 0 0 4px #F3BF4C, inset 0 0 18px rgba(245, 200, 91, 0.45);
 }
 .square.in-check {
   background: radial-gradient(circle, rgba(255, 77, 109, 0.9) 0%, rgba(160, 15, 40, 0.85) 100%) !important;
@@ -295,7 +295,7 @@ button.action:hover:not(:disabled) {
 button.action:active:not(:disabled) { transform: scale(0.97); }
 button.action:disabled { opacity: 0.4; cursor: not-allowed; }
 button.action.primary {
-  background: linear-gradient(135deg, #56e5f2, #38b6d9);
+  background: linear-gradient(135deg, #F3BF4C, #38b6d9);
   color: #06131f;
   border-color: transparent;
   font-weight: 800;
@@ -391,7 +391,7 @@ button.action.full { grid-column: 1 / -1; }
   padding: 13px;
   border: 0;
   border-radius: 10px;
-  background: linear-gradient(135deg, #56e5f2, #36b0d6);
+  background: linear-gradient(135deg, #F3BF4C, #36b0d6);
   color: #06131f;
   font: 800 14px 'Orbitron', sans-serif;
   letter-spacing: 1px;

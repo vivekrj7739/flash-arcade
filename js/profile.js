@@ -39,7 +39,7 @@
   function populateProfiles(selectedId) {
     profiles = ArcadeCore.getProfiles();
     if (!profiles.length) {
-      const guest = ArcadeCore.saveProfile({ id: "guest", name: "Guest Player", avatar: "⚡", color: "#56e5f2" });
+      const guest = ArcadeCore.saveProfile({ id: "guest", name: "Guest Player", avatar: "⚡", color: "#F3BF4C" });
       if (!guest) {
         showMessage("Browser storage is unavailable; profile changes cannot be saved.", true);
         return;
@@ -73,7 +73,7 @@
     selector.value = "";
     nameInput.value = "";
     avatarInput.value = "⚡";
-    colorInput.value = "#56e5f2";
+    colorInput.value = "#F3BF4C";
     submitButton.textContent = "Create player";
     switchButton.disabled = true;
     showMessage("Create a new local profile, or choose one above to edit.");

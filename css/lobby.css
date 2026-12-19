@@ -34,8 +34,8 @@
 }
 
 .lobby-search:focus-within {
-  border-color: #56e5f288;
-  box-shadow: 0 0 0 3px #56e5f211;
+  border-color: #F3BF4C88;
+  box-shadow: 0 0 0 3px #F3BF4C11;
 }
 
 .lobby-search input {
@@ -63,7 +63,7 @@
   padding: 0 13px;
   border: 1px solid #ffffff1d;
   border-radius: 8px;
-  background: #11182a;
+  background: #3a3440;
   color: #c9d4e8;
   font: 700 11px Inter, sans-serif;
   cursor: pointer;
@@ -73,14 +73,14 @@
 .filter-chip:hover,
 .random-game-btn:hover,
 .filter-chip.active {
-  border-color: #56e5f277;
-  background: #56e5f21a;
+  border-color: #F3BF4C77;
+  background: #F3BF4C1a;
   color: var(--cyan);
-  box-shadow: 0 0 18px #56e5f211;
+  box-shadow: 0 0 18px #F3BF4C11;
 }
 
 .random-game-btn {
-  border-color: #a879ff55;
+  border-color: #6b587c55;
   color: #d3baff;
 }
 
@@ -107,7 +107,7 @@
 }
 
 .player-avatar {
-  --profile-color: #56e5f2;
+  --profile-color: #F3BF4C;
   flex: 0 0 48px;
   width: 48px;
   height: 48px;
@@ -116,7 +116,7 @@
   border: 1px solid var(--profile-color);
   border-radius: 14px;
   background: #ffffff0b;
-  box-shadow: 0 0 20px #56e5f222;
+  box-shadow: 0 0 20px #F3BF4C22;
   font-size: 24px;
 }
 
@@ -164,7 +164,7 @@
 }
 
 .activity-item:hover {
-  background: #56e5f214;
+  background: #F3BF4C14;
   color: #fff;
 }
 

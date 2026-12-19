@@ -11,7 +11,7 @@
     id: "guest",
     name: "Guest Player",
     avatar: "⚡",
-    color: "#56e5f2"
+    color: "#F3BF4C"
   };
   let audioContext;
 

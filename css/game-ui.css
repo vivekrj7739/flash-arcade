@@ -5,7 +5,7 @@
   background:
     radial-gradient(ellipse at 12% 0%, rgba(35, 91, 135, .23), transparent 34rem),
     radial-gradient(ellipse at 88% 30%, rgba(93, 53, 146, .16), transparent 32rem),
-    #080b16;
+    #2c2830;
 }
 
 .arcade-game::before {
@@ -118,7 +118,7 @@
 }
 
 .game-toolbar button[data-global-mute] {
-  color: var(--cyan, #56e5f2);
+  color: var(--cyan, #F3BF4C);
 }
 
 .game-toolbar button[aria-pressed="true"] {
